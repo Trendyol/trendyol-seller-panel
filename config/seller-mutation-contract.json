@@ -1,0 +1,34 @@
+{
+  "protocol": "seller.mutation",
+  "admission": {
+    "requiredCapabilityFields": ["enabled", "executionReady", "actions"],
+    "requiresMutationAccess": true,
+    "requiresExactDiscoveredPublicTool": true,
+    "requiresDefinitionDigest": true
+  },
+  "releaseOracle": {
+    "actions": [
+      {
+        "actionId": "spm.product.price.update",
+        "definitionDigest": "sha256:0d899abf5550cec8588496ebc583bef3f67fd33738050c19dbef366b963f4bc0",
+        "publicTool": "updateSellerProductPrice",
+        "confirmationMode": "TYPED_PHRASE",
+        "completionMode": "ASYNCHRONOUS"
+      },
+      {
+        "actionId": "spm.product.stock.update",
+        "definitionDigest": "sha256:1ef7a39676b6c7a958bb96d0fe3307f655db4961ff30bc5675be5524ee7fc35c",
+        "publicTool": "updateSellerProductStock",
+        "confirmationMode": "TYPED_PHRASE",
+        "completionMode": "ASYNCHRONOUS"
+      },
+      {
+        "actionId": "spm.product.archive.update",
+        "definitionDigest": "sha256:5bb4dc1035670f0181be36e3e6f1412fa09ae56e639d05268093fa965e72b076",
+        "publicTool": "updateSellerProductArchiveStatus",
+        "confirmationMode": "TYPED_PHRASE",
+        "completionMode": "ASYNCHRONOUS"
+      }
+    ]
+  }
+}

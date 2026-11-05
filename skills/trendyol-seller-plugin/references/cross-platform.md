@@ -1,0 +1,10 @@
+# Host behavior (Claude)
+
+This package targets Claude Desktop, claude.ai and Claude Code through one remote OAuth connector, `trendyol-seller`, configured in the plugin-root `.mcp.json`. It points to the federation's `/claude/mcp` endpoint, which uses strict OAuth and exposes the full direct tool catalog with MCP annotations. Use live tool discovery, descriptions and schemas; do not maintain a copied inventory and do not change the configured endpoint during a task.
+
+- Claude Desktop and claude.ai: the seller connects from the plugin's Connectors tab, then starts a new chat (see `seller-auth.md`). Plugin hooks do not run on these surfaces; each mutation has one action-specific public tool. The server owns private prepare and submit, using MCP elicitation when supported and the signed same-tool chat continuation otherwise. In that fallback, show `confirmationPrompt` and the bounded `preview`, keep `requestState` hidden, and wait for a new mode-appropriate user response before the second call: the exact phrase plus verbatim `typedText` for `TYPED_PHRASE`, or clear and unambiguous approval with no `typedText` for `EXPLICIT`.
+- Claude Code: connect with `/mcp`, then call `getServerCapabilities` before any other Seller tool. Post-tool hooks retain the minimum fresh live capability metadata in the session scratchpad; the PreToolUse hook admits only tools in that catalog, allows the exact action-specific public tool, and denies provider-private or legacy submit names. Rediscover capability when the guard reports expiry. SessionEnd removes the local state. These hooks are defense in depth, not a replacement for server enforcement.
+
+Read tools carry `readOnlyHint: true`; public mutation tools carry `destructiveHint: true`. Use only tools whose annotations match the operation. The `trendyol-*` skills in this plugin describe task workflows on top of these rules; the live schema always wins over an example in a skill.
+
+OAuth support is required. Packaging is not directory approval or a guarantee of account availability.

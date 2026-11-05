@@ -1,0 +1,53 @@
+{
+  "description": "Captures live Seller mutation admission and prepare results, then asks for host confirmation before an exact admitted submit. The guard has no submit-name wildcard or legacy generic execution path.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__plugin_trendyol-seller-plugin_trendyol-seller__[A-Za-z][A-Za-z0-9._-]{2,127}$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/seller-mutation-guard.mjs\"",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__plugin_trendyol-seller-plugin_trendyol-seller__[A-Za-z][A-Za-z0-9._-]{2,127}$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/seller-mutation-guard.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^mcp__plugin_trendyol-seller-plugin_trendyol-seller__[A-Za-z][A-Za-z0-9._-]{2,127}$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/seller-mutation-guard.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/seller-mutation-guard.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
