@@ -2,13 +2,52 @@ function isRecord(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+const CLAUDE_PLUGIN_SELLER_PREFIX = "mcp__plugin_trendyol-seller-plugin_trendyol-seller__";
+const CLAUDE_CONNECTOR_PREFIX = "mcp__claude_ai_";
+const SELLER_TOOL_NAME = /^[A-Za-z][A-Za-z0-9._-]{2,127}$/;
+
+/**
+ * Bare tool name when a claude.ai connector tool (`mcp__claude_ai_<Connector>__<tool>`) belongs to
+ * a Seller connector, else null. Trendyol names match regardless of case; arbitrary names must
+ * be explicitly configured by the operator. Developer/Integration connectors stay excluded.
+ */
+export function claudeSellerConnectorToolName(toolName) {
+    const value = String(toolName ?? "");
+    if (!value.startsWith(CLAUDE_CONNECTOR_PREFIX)) return null;
+    const rest = value.slice(CLAUDE_CONNECTOR_PREFIX.length);
+    const cut = rest.indexOf("__");
+    if (cut < 1) return null;
+    const connector = rest.slice(0, cut);
+    const tool = rest.slice(cut + 2);
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(connector)) return null;
+    if (/develop|integration/i.test(connector)) return null;
+    const configured = (process.env.TRENDYOL_SELLER_CONNECTOR_NAMES ?? "").split(",")
+        .map(name => name.trim()).filter(Boolean);
+    if (configured.length > 100 || configured.some(name => !/^[A-Za-z0-9_-]{1,128}$/.test(name))) {
+        throw new Error("Invalid TRENDYOL_SELLER_CONNECTOR_NAMES configuration.");
+    }
+    if (!/trendyol/i.test(connector) && !configured.includes(connector)) return null;
+    return SELLER_TOOL_NAME.test(tool) ? tool : null;
+}
+
+/** True for a Seller tool call in Claude Code/Cowork: the plugin's own server or a Trendyol Seller connector. */
+export function isClaudeSellerToolName(toolName) {
+    const value = String(toolName ?? "");
+    if (value.startsWith(CLAUDE_PLUGIN_SELLER_PREFIX)) {
+        return SELLER_TOOL_NAME.test(value.slice(CLAUDE_PLUGIN_SELLER_PREFIX.length));
+    }
+    return claudeSellerConnectorToolName(value) !== null;
+}
+
 export function bareSellerToolName(toolName) {
     const value = String(toolName ?? "");
+    const connectorTool = claudeSellerConnectorToolName(value);
+    if (connectorTool !== null) return connectorTool;
     // Keep the MCP-legal '.', '_' and '-' characters inside the exact tool name.
     // Strip only the namespaces emitted by the Seller plugin hosts; splitting on
     // punctuation would silently turn an admitted name into a different route.
     for (const prefix of [
-        "mcp__plugin_trendyol-seller-plugin_trendyol-seller__",
+        CLAUDE_PLUGIN_SELLER_PREFIX,
         "mcp__trendyol-seller__",
         "mcp__trendyol_seller__",
         "trendyol-seller.",

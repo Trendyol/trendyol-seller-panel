@@ -13,15 +13,15 @@ description: Prepares a periodic business report for a Trendyol store that combi
 
 ## Sections and tools
 
-Make only the calls each section needs. Mark a section that is missing from the catalog or returns an error as "data not available" and complete the report.
+Make only the calls each section needs. The tool names in parentheses are discovery hints, not a fixed inventory: call a tool only when the live tool list contains it and take its arguments from its live schema. Mark a section whose tool is not listed or returns an error as "data not available" and complete the report.
 
 1. **Summary** — revenue and units for the period, change against the previous period (`getSalesByProduct` or the content summary).
 2. **Best sellers** — top 5 products (`getSalesByProduct`).
-3. **Orders** — package counts for the statuses listed in the live `getShipmentPackages` schema (`fetchAll`, limited to the last 7 days).
+3. **Shipments** — package counts by live `getShipmentPackages` status for packages in the applied shipment date range. Apply the shipment skill's continuation rules before reporting a total. Label net orders separately when a live sales metric provides them.
 4. **Campaigns** — summary of active campaigns (`getCampaignSummary`).
 5. **Voice of the customer** — product rating summary and the most prominent complaint theme (`getProductReviewSummary`, `getProductReviews` if needed).
 6. **Operations** — indicators outside their targets (`getOperations`).
-7. **Conversion** — most-viewed products with low conversion (`getInteractions`, `getInteractionsCr`).
+7. **Conversion** — most-viewed products with low conversion (`getInteractions`, `getInteractionsConversionRate`).
 8. **Recommendations** — at most 3 concrete actions, based only on the data above.
 
 ## Rules

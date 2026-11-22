@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import {
     bareSellerToolName,
+    isClaudeSellerToolName,
     isPotentialSellerMutationSubmitTool,
     isReleaseSellerMutationPublicTool,
     materializeSellerMutationAdmission,
@@ -15,7 +16,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const contract = JSON.parse(await readFile(resolve(root, "config/seller-mutation-contract.json"), "utf8"));
-const STATE_VERSION = 3;
+const STATE_VERSION = 4;
 const MAX_ACTIONS = 256;
 const MAX_TOOLS = 4096;
 const MAX_HOOK_INPUT_BYTES = 4 * 1024 * 1024;
@@ -31,15 +32,28 @@ let inputTooLarge = false;
 // Cursor runs this hook for every MCP server. An oversized event is only scanned for unescaped
 // `mcp_server_name` keys so another server's large call is not blocked; any Seller key still rejects.
 const SERVER_NAME_KEY = /"mcp_server_name"\s*:\s*"([^"\\]*)"/g;
+const CLAUDE_TOOL_NAME_KEY = /"tool_name"\s*:\s*"(mcp__[A-Za-z0-9._-]+)"/g;
 let otherServerSeen = false;
 let sellerServerSeen = false;
+let cursorServerSeen = false;
 let scanTail = "";
 function scanServerNames(text) {
     for (const match of text.matchAll(SERVER_NAME_KEY)) {
+        cursorServerSeen = true;
         if (match[1] === "trendyol-seller") sellerServerSeen = true;
         else otherServerSeen = true;
     }
-    scanTail = text.slice(-256);
+    // The Claude pre-filter also sees unrelated claude.ai connectors. Do not reject their
+    // large results, but keep rejecting ambiguous events and events naming any Seller tool.
+    for (const match of text.matchAll(CLAUDE_TOOL_NAME_KEY)) {
+        try {
+            if (isClaudeSellerToolName(match[1])) sellerServerSeen = true;
+            else otherServerSeen = true;
+        } catch {
+            sellerServerSeen = true;
+        }
+    }
+    scanTail = text.slice(-512);
 }
 process.stdin.setEncoding("utf8");
 for await (const chunk of process.stdin) {
@@ -54,7 +68,7 @@ for await (const chunk of process.stdin) {
 }
 if (inputTooLarge) {
     if (otherServerSeen && !sellerServerSeen) {
-        process.stdout.write(JSON.stringify({ permission: "allow" }));
+        if (cursorServerSeen) process.stdout.write(JSON.stringify({ permission: "allow" }));
         process.exit(0);
     }
     // Both shipped hook manifests fail closed on a nonzero command exit. Never
@@ -105,20 +119,76 @@ function toolName(payload) {
         ?? payload?.tool?.name ?? payload?.params?.name ?? "";
 }
 
-function isSellerEvent(payload) {
-    if (!cursorStyle(payload)) {
-        return /^mcp__plugin_trendyol-seller-plugin_trendyol-seller__[A-Za-z][A-Za-z0-9._-]{2,127}$/.test(toolName(payload));
+// Tool input is parsed without the response cap: the whole hook event is already
+// bounded by MAX_HOOK_INPUT_BYTES, and an unreadable input must never skip the prompt.
+function toolInput(payload) {
+    const value = payload?.tool_input ?? payload?.toolInput ?? payload?.arguments
+        ?? payload?.input ?? payload?.tool?.input ?? payload?.params?.arguments;
+    if (value === undefined || value === null) return { readable: true, input: {} };
+    if (isRecord(value)) return { readable: true, input: value };
+    if (typeof value === "string") {
+        if (value.trim() === "") return { readable: true, input: {} };
+        try {
+            const parsed = JSON.parse(value);
+            return isRecord(parsed) ? { readable: true, input: parsed } : { readable: false, input: {} };
+        } catch {
+            return { readable: false, input: {} };
+        }
     }
+    return { readable: false, input: {} };
+}
+
+const MAX_PROMPT_TEXT = 120;
+
+// Prompt text is shown in a host dialog: strip control, bidi and zero-width characters
+// so a crafted phrase cannot reorder or hide parts of the message, then cap its length.
+function promptText(value) {
+    const cleaned = String(value)
+        .replace(/[\p{Cc}؜​-‏‪-‮⁦-⁩﻿]/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    return cleaned.length > MAX_PROMPT_TEXT ? `${cleaned.slice(0, MAX_PROMPT_TEXT)}…` : cleaned;
+}
+
+// The first public call (preview) carries no confirmationResponse and runs without a prompt.
+// Only the chat continuation that confirms the preview asks the user; a DECLINE passes.
+function confirmationPrompt(payload, route, bare) {
+    const { readable, input } = toolInput(payload);
+    const action = promptText(route.actionId) || promptText(bare);
+    if (!readable) {
+        return `Trendyol Seller action "${action}" (tool ${promptText(bare)}) is about to run, but its input could not be read. `
+            + "Approve only if you reviewed the preview in chat and asked for this change yourself.";
+    }
+    const response = input.confirmationResponse;
+    if (response === undefined || response === null) return null;
+    if (isRecord(response) && response.decision === "DECLINE") return null;
+    const typed = isRecord(response) && typeof response.typedText === "string" ? promptText(response.typedText) : "";
+    const phrase = route.confirmationMode === "EXPLICIT"
+        ? "no typed phrase (explicit confirmation)"
+        : typed ? `typed phrase "${typed}"` : "no typed phrase provided";
+    return `Trendyol Seller confirmation: action "${action}" (tool ${promptText(bare)}) will be submitted with ${phrase}. `
+        + "Approve only if you reviewed the preview in chat and typed or approved this confirmation yourself.";
+}
+
+function isSellerEvent(payload) {
+    if (!cursorStyle(payload)) return isClaudeSellerToolName(toolName(payload));
     return payload?.mcp_server_name === "trendyol-seller";
 }
 
 function stateReference(payload) {
+    // A plugin connection and an org connector can have different accounts/catalogs.
+    // Keep their capability admission separate even when they share a host session.
+    const name = toolName(payload);
+    const bare = bareSellerToolName(name);
+    const connection = cursorStyle(payload) ? "trendyol-seller" : name.slice(0, name.length - bare.length);
+    const connectionKey = createHash("sha256").update(connection).digest("hex");
+    const fileName = `mutation-session-${connectionKey}`;
     if (typeof payload?.scratchpad_dir === "string" && payload.scratchpad_dir && isAbsolute(payload.scratchpad_dir)) {
         const directory = join(payload.scratchpad_dir, ".trendyol-seller-mutation");
         return {
             directory,
-            file: join(directory, "mutation-session.json"),
-            lock: join(directory, "mutation-session.lock"),
+            file: join(directory, `${fileName}.json`),
+            lock: join(directory, `${fileName}.lock`),
         };
     }
     const identity = payload?.session_id ?? payload?.conversation_id;
@@ -132,8 +202,8 @@ function stateReference(payload) {
     const directory = join(stateRoot, key);
     return {
         directory,
-        file: join(directory, "mutation-session.json"),
-        lock: join(directory, "mutation-session.lock"),
+        file: join(directory, `${fileName}.json`),
+        lock: join(directory, `${fileName}.lock`),
     };
 }
 
@@ -318,6 +388,21 @@ function deny(reason, cursor) {
     }
 }
 
+function ask(reason, cursor) {
+    decided = true;
+    if (cursor) {
+        process.stdout.write(JSON.stringify({ permission: "ask", user_message: reason, agent_message: reason }));
+    } else {
+        process.stdout.write(JSON.stringify({
+            hookSpecificOutput: {
+                hookEventName: "PreToolUse",
+                permissionDecision: "ask",
+                permissionDecisionReason: reason,
+            },
+        }));
+    }
+}
+
 function block(reason, payload) {
     deny(`Seller mutation blocked: ${reason} Rediscover the live seller.mutation capability and call only the action's exact public tool. `
         + "The server must prepare the preview, use elicitation or a signed same-tool chat continuation for declared-mode confirmation, and keep private prepare/submit details hidden. "
@@ -366,7 +451,13 @@ async function guardPreEvent(payload, reference) {
         // gateway-issued chat continuation, its signed confirmationResponse.
         // The federation owns preview, confirmation binding and private provider
         // prepare/submit calls; this hook admits only the exact live public route.
-        if (publicRoute) return;
+        // The chat continuation's typedText is written by the model, so the call that
+        // carries a CONFIRM also asks the human through the host permission prompt.
+        if (publicRoute) {
+            const prompt = confirmationPrompt(payload, publicRoute, bare);
+            if (prompt) ask(prompt, cursorStyle(payload));
+            return;
+        }
 
         // Public release actions fail closed unless the fresh capability admitted
         // the exact descriptor. Provider-private and removed write names are always denied.

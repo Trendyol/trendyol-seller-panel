@@ -5,7 +5,7 @@ description: Connect a Trendyol seller account to Claude, verify the connection 
 
 # Trendyol Seller Center — Getting started
 
-This skill connects the seller for the first time, verifies the connection and leads to the first task. Detailed authentication rules are in [seller-auth.md](../trendyol-seller-plugin/references/seller-auth.md). Never ask for or repeat a password, token, authorization code or Seller ID in chat, under any circumstances.
+This skill connects the seller for the first time, verifies the connection and leads to the first task. Detailed authentication rules are in [seller-auth.md](../trendyol-seller-plugin/references/seller-auth.md). Never ask for or repeat a password, token, authorization code or Seller ID in chat, under any circumstances. Do not repeat the store's e-mail address or phone number either.
 
 ## 1. Detect the connection state
 
@@ -25,8 +25,8 @@ Keep a short summary of the seller's original request and suggest repeating it i
 
 When the tools are loaded:
 
-1. Call `getSessionInfo`. Summarize only the safe information returned (store name, authentication state). Do not show the numeric Seller ID. `verified: false` with credentials present means that permissions are checked on every data call; it does not mean that sign-in failed.
-2. Call `getServerCapabilities`. Check [compatibility.md](../trendyol-seller-plugin/references/compatibility.md). Account actions require the live `seller.mutation` capability, readiness, access, and one internally consistent `mutation.actions[]` descriptor whose exact public tool is discovered.
+1. Call `getServerCapabilities` first. In Claude Code and Cowork the local guard requires this fresh result before any other Seller tool. Check [compatibility.md](../trendyol-seller-plugin/references/compatibility.md). Account actions require the live `seller.mutation` capability, readiness, access, and one internally consistent `mutation.actions[]` descriptor whose exact public tool is discovered.
+2. Call `getSessionInfo`. It reports the authentication state only and carries no store name. The store name cannot be verified through this connection: say so if the seller asks which store is connected, and do not infer the name from reports, product brands or successful authentication. A store metrics report is not a profile lookup. This limitation does not block otherwise authorized read-only work. Do not show the numeric Seller ID or the store's own e-mail address or phone number; show the store's own tax number only when the seller explicitly asks for it. `verified: false` with credentials present means that permissions are checked on every data call; it does not mean that sign-in failed.
 3. Do not run a broad report or prepare a change preview just to verify the setup.
 
 ## 4. Marketplace scope
@@ -51,7 +51,7 @@ Then resume any pending request where it left off.
 ## Switching accounts and reconnecting
 
 - **Expired session** (`SELLER_AUTH_EXPIRED`, `reauthenticationRequired: true`): reconnect from the same Connectors tab, then open a new chat.
-- **Another seller account:** first disconnect the connector. Then connect again with the intended account and start a new chat. Verify the account with `getSessionInfo` in the new chat. If an account mismatch is reported, make no data calls.
+- **Another seller account:** first disconnect the connector. Then connect again with the intended account and start a new chat. Check `getSessionInfo`; the store name cannot be verified through this connection, so do not confirm the switch by name. If an account mismatch is reported, make no data calls until it is resolved.
 
 ## Don't
 

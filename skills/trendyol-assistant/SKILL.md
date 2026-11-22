@@ -10,26 +10,28 @@ This skill classifies the request and hands off to the matching task skill. Alwa
 ## First
 
 1. If the Trendyol Seller tools are not loaded, switch to the **trendyol-getting-started** skill.
-2. Call `getStorefronts` once per conversation and always pass a returned `storefrontCode` (`defaultStorefrontCode` unless the seller picked another) wherever the live schema accepts it; with one storefront use it without asking, and never ask for a code or ID ([storefronts.md](../trendyol-seller-plugin/references/storefronts.md)).
+2. Call `getStorefronts` once per session and always pass a returned `storefrontCode` (`defaultStorefrontCode` unless the seller picked another) wherever the live schema accepts it; with one storefront use it without asking, and never ask for a code or ID ([storefronts.md](../trendyol-seller-plugin/references/storefronts.md)).
 3. If the request has no date range, use the tool's default and state the applied range (`appliedFilters`) in the answer.
 
 ## Intent → skill
 
-| The seller asks about | Skill | Main tools |
+Tool names in this table are discovery hints, not a fixed inventory. Call a tool only when the live tool list contains it and take its arguments from its live schema; if a hinted tool is not listed, say that the capability is unavailable through this connection.
+
+| The seller asks about | Skill | Tool hints |
 | --- | --- | --- |
-| Revenue, units sold, best sellers, brand/category/country breakdown | trendyol-sales-analysis | `getSalesBy*`, `getSalesByCountry` |
-| Orders, packages, shipping, delayed orders | trendyol-orders-shipments | `getShipmentPackages` |
-| Product list, approval status, category attributes, brand lookup | trendyol-product-catalog | `getProducts`, `getCategory*`, `getBrands*` |
+| Revenue, units sold, net orders, best sellers, brand/category/country breakdown | trendyol-sales-analysis | `getSalesBy*`, `getSalesNetOrderCount` |
+| Shipment packages, preparation queues, delivery status, delays | trendyol-orders-shipments | `getShipmentPackages` |
+| Product list, approval status, category attributes, brand lookup | trendyol-product-catalog | `getProducts`, `getCategory*`, `getBrands` |
 | Price, stock or archive changes discovered on the live connection | trendyol-product-updates | exact live action-specific public tool |
-| New product or variant creation, only if the live connection exposes such an action | trendyol-product-create | `getBrandsByName`, `getCategory*`, exact live action-specific public tool |
+| New product or variant creation, only if the live connection exposes such an action | trendyol-product-create | `getBrands`, `getCategory*`, exact live action-specific public tool |
 | Campaigns, deals, flash sales, promotions | trendyol-campaigns-promotions | `getCampaign*`, `getDeal*`, `getFlash*`, `getPromotion*` |
 | Coupons | trendyol-coupons | `get*Coupons` |
 | Product or store reviews, ratings | trendyol-reviews | `getProductReview*`, `getSellerReview*` |
-| What is happening today or right now | trendyol-live-performance | `getLiveMonitor*`, `getStore` |
+| Today's order count or other real-time performance | trendyol-live-performance | `getLiveMonitor*` |
 | Customer profile: city, age, gender, hour, basket | trendyol-customer-distribution | `getDistribution*` |
 | Views, favorites, add-to-cart, conversion | trendyol-engagement-conversion | `getInteractions*` |
-| Commission, tariffs, Trendyol Plus | trendyol-commission-tariffs | `getPrc*`, `getTyplusTariff*` |
-| Operations KPIs and targets, product quality performance (closed products) | trendyol-operations-quality | `getOperations`, `getZones`, `getPos*` |
+| Commission, tariffs, Trendyol Plus | trendyol-commission-tariffs | `getProductCommissionPlans*`, `getTrendyolPlusTariff*` |
+| Operations KPIs and targets, product quality performance (closed products) | trendyol-operations-quality | `getOperations`, `getZones`, `getProductQualityPerformance*` |
 | Overall status, weekly or monthly summary | trendyol-weekly-report | several domains |
 | Comparing countries or storefronts | trendyol-storefront-comparison | one call per storefront |
 

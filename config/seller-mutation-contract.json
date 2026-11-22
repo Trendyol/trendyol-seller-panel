@@ -10,21 +10,21 @@
     "actions": [
       {
         "actionId": "spm.product.price.update",
-        "definitionDigest": "sha256:0d899abf5550cec8588496ebc583bef3f67fd33738050c19dbef366b963f4bc0",
+        "definitionDigest": "sha256:79204821487d918394913d1468fc8d5279fb06cc002a6337746e2d0f0d8f6774",
         "publicTool": "updateSellerProductPrice",
         "confirmationMode": "TYPED_PHRASE",
         "completionMode": "ASYNCHRONOUS"
       },
       {
         "actionId": "spm.product.stock.update",
-        "definitionDigest": "sha256:1ef7a39676b6c7a958bb96d0fe3307f655db4961ff30bc5675be5524ee7fc35c",
+        "definitionDigest": "sha256:7e81c4258c95505f1be6683b1b79a86382b365e27882d94e8bb4e8a69de876c0",
         "publicTool": "updateSellerProductStock",
         "confirmationMode": "TYPED_PHRASE",
         "completionMode": "ASYNCHRONOUS"
       },
       {
         "actionId": "spm.product.archive.update",
-        "definitionDigest": "sha256:5bb4dc1035670f0181be36e3e6f1412fa09ae56e639d05268093fa965e72b076",
+        "definitionDigest": "sha256:e7453279e60a9edbebf51fc31a490d0317fdc6e2bee5aa92347892f7a5bfd7fc",
         "publicTool": "updateSellerProductArchiveStatus",
         "confirmationMode": "TYPED_PHRASE",
         "completionMode": "ASYNCHRONOUS"

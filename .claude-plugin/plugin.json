@@ -1,16 +1,16 @@
 {
   "name": "trendyol-seller-plugin",
   "displayName": "Trendyol Seller Center",
-  "version": "3.2.2",
+  "version": "3.2.5",
   "description": "Connect your Trendyol seller account to Claude and run your store in plain language. Analyze sales, track orders and shipments, browse your catalog, measure campaign, coupon and promotion performance, understand reviews and customer demographics, check commission tariffs and quality scores, follow your store live and get weekly reports. Price, stock and archive changes are previewed first and applied only after your confirmation. Secure OAuth sign-in, no token or Seller ID to share.",
   "author": {
     "name": "Trendyol",
     "url": "https://www.trendyol.com"
   },
-  "homepage": "https://academy.trendyol.com/seller-information-center/ro/content/website?lang=en",
+  "homepage": "https://akademi.trendyol.com/satici-bilgi-merkezi/detay/claude-eklentisi-kurulumu",
   "icon": "./assets/icon.png",
-  "documentationUrl": "https://academy.trendyol.com/seller-information-center/ro/content/website?lang=en",
-  "supportUrl": "https://academy.trendyol.com/seller-information-center/ro/content/support-request?lang=en",
+  "documentationUrl": "https://akademi.trendyol.com/satici-bilgi-merkezi/detay/claude-eklentisi-kurulumu",
+  "supportUrl": "https://partner.trendyol.com/support/info",
   "privacyPolicyUrl": "https://akademi.trendyol.com/satici-bilgi-merkezi/detay/aydinlatma-metni",
   "termsOfServiceUrl": "https://akademi.trendyol.com/satici-bilgi-merkezi/detay/kullanim-kosullari",
   "repository": "https://github.com/Trendyol/trendyol-seller-panel",

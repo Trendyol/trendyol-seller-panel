@@ -13,17 +13,19 @@ description: Reads Trendyol campaigns, deal products, flash sales and promotions
 
 ## Tool selection
 
-| Topic | List | Summary | Extra |
+Tool names in this skill are discovery hints, not a fixed inventory. Call a tool only when the live tool list contains it and take its arguments from its live schema; if a hinted tool is not listed, say that the capability is unavailable through this connection.
+
+| Topic | List hint | Summary hint | Extra hints |
 | --- | --- | --- | --- |
 | Campaigns | `getCampaigns` | `getCampaignSummary` | `getCampaignGraph` (time series), `getCampaignContentBased`, `getCampaignListingBased` |
 | Deal products | `getDeals` | `getDealSummary` | — |
 | Flash sales | `getFlashes` | `getFlashSummary` | — |
-| Promotions | `getPromotions` | `getPromotionToolMetrics` | `getPromotionTypes`, `getPromotionStatusTypes` (filter values) |
+| Discounts | `getDiscounts` | `getPromotionToolMetrics` | `getDiscountTypes`, `getDiscountStatusTypes` (filter values) |
 
 ## Flow
 
 1. For "how is it going", call the **summary** tool first. Add the list or details only when needed.
-2. Get the valid promotion status and type filter values from `getPromotionStatusTypes` and `getPromotionTypes`. Do not invent values.
+2. Get the valid discount status and type filter values from `getDiscountStatusTypes` and `getDiscountTypes`. Do not invent values.
 3. For campaign impact per product, use `getCampaignContentBased` or `getCampaignListingBased`.
 4. If a trend is asked for, fetch the series with `getCampaignGraph` and highlight the highest and lowest days.
 

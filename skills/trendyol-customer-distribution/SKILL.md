@@ -9,16 +9,14 @@ Call `getStorefronts` once and always pass a returned `storefrontCode` (`default
 
 ## Tool selection
 
-| Dimension | Tool |
+Tool names in this skill are discovery hints, not a fixed inventory. Call a tool only when the live tool list contains it and take its arguments from its live schema; if a hinted tool is not listed, say that the capability is unavailable through this connection.
+
+| Dimension | Tool hint |
 | --- | --- |
-| City / district / city-district | `getDistributionTypeCity`, `getDistributionTypeDistrict`, `getDistributionTypeCityDistrict` |
-| Age group | `getDistributionTypeAgeGroup` |
-| Gender | `getDistributionTypeGender` |
-| New / returning customers | `getDistributionTypeCustomer` |
-| Trendyol Plus | `getDistributionTypeTyplus` |
-| Day of week / hour / day×hour | `getDistributionTypeDayOfWeek`, `getDistributionTypeHourRange`, `getDistributionTypeDayOfWeekHourRange` |
-| Basket value / item-count range | `getDistributionTypeOrderPriceRange`, `getDistributionTypeOrderItemCountRange` |
+| City, district, city-district, age group, gender, new / returning customers, Trendyol Plus, day of week, hour, day×hour, basket value, item-count range | `getDistributionReport` — pick the dimension from the values its live schema lists |
 | Average order metrics | `getDistributionAverageOrderMetrics` |
+
+A dimension the live schema does not list cannot be reported; say so and do not fill it in with estimates.
 
 ## Filter helpers
 
@@ -27,7 +25,7 @@ Call `getStorefronts` once and always pass a returned `storefrontCode` (`default
 
 ## Flow
 
-1. If one dimension is asked for, call one tool. For a broad request such as "my customer profile", pick at most 3–4 core dimensions (city, age, gender, hour) and state which ones you chose.
+1. If one dimension is asked for, make one call. For a broad request such as "my customer profile", pick at most 3–4 core dimensions (city, age, gender, hour) and state which ones you chose.
 2. Take argument names and the date range from the live schema. State the applied filters in the answer.
 3. Distributions are aggregated data. Do not draw conclusions about individual customers.
 

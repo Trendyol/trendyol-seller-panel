@@ -1,6 +1,6 @@
 ---
 name: trendyol-commission-tariffs
-description: Reads Trendyol commission and tariff data, covering commission tariffs (PRC), the commission earnings summary, commission by brand and category, and Trendyol Plus tariffs. Use for requests about commission rates, the commission in a category, the commission earnings summary or the Plus tariff.
+description: Reads Trendyol commission and tariff data, covering product commission plans (commission tariffs), the commission earnings summary, commission by brand and category, and Trendyol Plus tariffs. Use for requests about commission rates, the commission in a category, the commission earnings summary or the Plus tariff.
 ---
 
 # Commission and tariffs
@@ -9,14 +9,16 @@ Call `getStorefronts` once and always pass a returned `storefrontCode` (`default
 
 ## Tool selection
 
-| Question | Tool |
+Tool names in this skill are discovery hints, not a fixed inventory. Call a tool only when the live tool list contains it and take its arguments from its live schema; if a hinted tool is not listed, say that the capability is unavailable through this connection.
+
+| Question | Tool hint |
 | --- | --- |
-| Commission tariff list | `getPrc` |
-| Commission summary | `getPrcSummary` |
-| Commission earnings summary | `getPrcSummaryEarning` |
-| Brand / category filter | `getPrcBrands`, `getPrcCategories` |
-| Trendyol Plus tariff | `getTyplusTariff` |
-| Brand / category filter for the Plus tariff | `getTyplusTariffBrands`, `getTyplusTariffCategories` |
+| Commission tariff list | `getProductCommissionPlans` |
+| Commission summary | `getProductCommissionPlansSummary` |
+| Commission earnings summary | `getProductCommissionPlansSummaryEarning` |
+| Brand / category filter | `getProductCommissionPlansBrands`, `getProductCommissionPlansCategories` |
+| Trendyol Plus tariff | `getTrendyolPlusTariff` |
+| Brand / category filter for the Plus tariff | `getTrendyolPlusTariffBrands`, `getTrendyolPlusTariffCategories` |
 
 ## Flow
 

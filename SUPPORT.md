@@ -1,12 +1,12 @@
 # Support
 
-Public support: [Support request](https://academy.trendyol.com/seller-information-center/ro/content/support-request?lang=en)
+For help with a Trendyol Türkiye Seller account or plugin connection, sign in to Trendyol Seller Center and open Support. [Seller Center Support](https://partner.trendyol.com/support/info)
 
-Website: [Trendyol Seller Center](https://academy.trendyol.com/seller-information-center/ro/content/website?lang=en)
+Trendyol Academy publishes the installation and connection guides for both hosts. [ChatGPT plugin guide](https://akademi.trendyol.com/satici-bilgi-merkezi/detay/chatgpt-eklentisi-kurulumu) · [Claude plugin guide](https://akademi.trendyol.com/satici-bilgi-merkezi/detay/claude-eklentisi-kurulumu)
 
-Demo: [Demo video](https://academy.trendyol.com/seller-information-center/ro/content/demo-video?lang=en)
+The public recording shows the ChatGPT plugin in use. [Demo video](https://academy.trendyol.com/seller-information-center/ro/content/demo-video?lang=en)
 
-When reporting a problem, include:
+Include the following information when reporting a problem.
 
 - Plugin version
 - Client and client version

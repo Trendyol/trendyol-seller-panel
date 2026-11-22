@@ -1,6 +1,6 @@
 ---
 name: trendyol-sales-analysis
-description: Analyzes Trendyol sales performance, covering revenue, units sold, best-selling products, product and content details, brand, category and country breakdowns, and period comparisons. Use for requests about how much was sold this week, the top 10 best sellers, revenue by category or sales compared with last month.
+description: Analyzes Trendyol sales performance, covering revenue, units sold, net orders, best-selling products, product and content details, brand, category and country breakdowns, and period comparisons. Use for requests about how much was sold this week, the top 10 best sellers, revenue by category or sales compared with last month.
 ---
 
 # Sales analysis
@@ -15,13 +15,16 @@ description: Analyzes Trendyol sales performance, covering revenue, units sold, 
 
 ## Tool selection
 
-| Question | Tool |
+Tool names in this skill are discovery hints, not a fixed inventory. Call a tool only when the live tool list contains it and take its arguments from its live schema; if a hinted tool is not listed, say that the capability is unavailable through this connection.
+
+| Question | Tool hint |
 | --- | --- |
 | Sales by product, best sellers | `getSalesByProduct` |
 | List / summary / details by content (product group) | `getSalesByContent`, `getSalesByContentSummary`, `getSalesByContentDetails` |
 | Brand breakdown | `getSalesByBrand` (brand name → `getSalesBrands`) |
 | Category breakdown | `getSalesByCategory` (category name → `getSalesCategories`) |
 | Country / storefront breakdown | `getSalesByCountry` |
+| Net order count over a period | `getSalesNetOrderCount` |
 
 ## Flow
 
@@ -29,6 +32,7 @@ description: Analyzes Trendyol sales performance, covering revenue, units sold, 
 2. If one call answers the question, do not make more.
 3. If a comparison is requested ("compared with last week"), fetch both periods separately with the same filters. Give the difference in absolute terms and as a percentage. If the tool returns its own comparison fields, prefer them.
 4. If a ranking is requested, use the tool's sort parameter. Do not sort a partial page yourself and present it as "best sellers".
+5. Label `getSalesNetOrderCount` results with the returned period and the net-order metric. Use it when that metric matches the request.
 
 ## Presentation
 

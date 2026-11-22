@@ -16,7 +16,9 @@ description: Reads, summarizes and analyzes themes in Trendyol product reviews a
 
 ## Tool selection
 
-| Question | Tool |
+Tool names in this skill are discovery hints, not a fixed inventory. Call a tool only when the live tool list contains it and take its arguments from its live schema; if a hinted tool is not listed, say that the capability is unavailable through this connection.
+
+| Question | Tool hint |
 | --- | --- |
 | Product review list | `getProductReviews` |
 | Product rating summary | `getProductReviewSummary` |

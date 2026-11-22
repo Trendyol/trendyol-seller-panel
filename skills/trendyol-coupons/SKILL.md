@@ -9,7 +9,9 @@ Call `getStorefronts` once and always pass a returned `storefrontCode` (`default
 
 ## Coupon types
 
-| Type | Tool |
+Tool names in this skill are discovery hints, not a fixed inventory. Call a tool only when the live tool list contains it and take its arguments from its live schema; if a hinted tool is not listed, say that the capability is unavailable through this connection.
+
+| Type | Tool hint |
 | --- | --- |
 | Demand coupons | `getDemandCoupons` |
 | Collect to win | `getCollectToWinCoupons` |
