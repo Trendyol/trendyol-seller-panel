@@ -1,7 +1,7 @@
 {
   "name": "trendyol-seller-plugin",
   "displayName": "Trendyol Seller Center",
-  "version": "3.2.5",
+  "version": "3.2.6",
   "description": "Connect your Trendyol seller account to Claude and run your store in plain language. Analyze sales, track orders and shipments, browse your catalog, measure campaign, coupon and promotion performance, understand reviews and customer demographics, check commission tariffs and quality scores, follow your store live and get weekly reports. Price, stock and archive changes are previewed first and applied only after your confirmation. Secure OAuth sign-in, no token or Seller ID to share.",
   "author": {
     "name": "Trendyol",
