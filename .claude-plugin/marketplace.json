@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Official Trendyol plugins.",
-    "version": "3.2.6"
+    "version": "3.2.7"
   },
   "plugins": [
     {
@@ -13,7 +13,7 @@
       "displayName": "Trendyol Seller Center",
       "source": "./",
       "description": "Run your Trendyol store from Claude. Get sales, order, product, campaign, review and operations insights plus weekly reports, and change prices, stock and archive status with a preview first and your explicit confirmation.",
-      "version": "3.2.6",
+      "version": "3.2.7",
       "category": "ecommerce",
       "tags": [
         "trendyol",

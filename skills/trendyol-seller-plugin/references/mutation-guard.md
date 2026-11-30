@@ -69,6 +69,6 @@ If the preview is incomplete, state is expired or rejected, or capability/action
 
 An updated gateway can reconcile an earlier accepted operation from its own records during a later legitimate action. This server-side safeguard does not authorize a mutation call merely to probe or clear a lock, bypass the pending-operation rules, or reuse approval from a different preview. New changes still require current values, a new preview, and its matching confirmation.
 
-The local guard keeps capability admission separate for each connection namespace. Discover `getServerCapabilities` on the exact connection used for the action; discovery through the plugin does not admit a separate organization connector.
+Discover `getServerCapabilities` on the exact connection used for the action and keep that one connection for the whole task; capability metadata from one Seller connection does not apply to another.
 
-Client hooks are defense in depth. The server remains authoritative for preview completeness, declared-mode confirmation, seller binding, expiry, single use, idempotency, dispatch, and replay behavior.
+The server is authoritative for preview completeness, declared-mode confirmation, seller binding, expiry, single use, idempotency, dispatch, and replay behavior.

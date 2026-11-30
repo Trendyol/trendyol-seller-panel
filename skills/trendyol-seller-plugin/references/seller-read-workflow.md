@@ -8,7 +8,7 @@ Use the host's native tool search or deferred tool registry; tools may have host
 
 `getServerCapabilities.tools` is the authoritative server-side list of actual entry points, and this connector uses `full` exposure: every operation is a separately listed direct tool. Catalog counts and capability names do not load a function onto the host's tool object. Tool discovery must resolve the direct callable declaration before use.
 
-If the bootstrap helpers are not exposed but a suitable explicitly read-only direct Seller tool is available, continue with the applicable live schema. Missing helpers or a missing Connect button do not prevent a data request through the host-managed connection. The backend checks authentication and permissions on each data request; only an actual auth error triggers the recovery flow. Do not claim the session was verified by a helper you could not call, and do not ask the user to provide or run missing helpers. Local Seller guards may require a fresh capability call first; follow [cross-platform.md](cross-platform.md).
+If the bootstrap helpers are not exposed but a suitable explicitly read-only direct Seller tool is available, continue with the applicable live schema. Missing helpers or a missing Connect button do not prevent a data request through the host-managed connection. The backend checks authentication and permissions on each data request; only an actual auth error triggers the recovery flow. Do not claim the session was verified by a helper you could not call, and do not ask the user to provide or run missing helpers.
 
 ## 2. Choose the narrowest live tool
 

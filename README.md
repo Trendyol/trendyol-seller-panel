@@ -8,7 +8,6 @@ The plugin is published by Trendyol. The current connection serves the Trendyol 
 
 - A Trendyol seller account with access to the Trendyol Seller Center.
 - Claude Desktop, claude.ai or Claude Code. On Team and Enterprise plans, an Owner must first add the connector for the organization.
-- Claude Code 2.1.295 or later and Cowork only: Node.js 20 or later on `PATH`, for the confirmation guard hook described below. The minimum Claude Code version is required so a hook crash or timeout blocks the public action call instead of failing open.
 
 ## Install
 
@@ -75,21 +74,18 @@ Claude must never generate confirmation for you or treat the original request or
 
 A `COMPLETED` synchronous result is terminal. Price and stock updates currently return `ACCEPTED` and run as a batch; Claude follows the batch until it finishes. For the same seller, Claude does not start another price or stock change while a prior change awaits confirmation or its operation is still running.
 
-## Confirmation guard hook
+## Server-side protection
 
-The plugin includes `PostToolUse`, `PostToolUseFailure`, `PreToolUse`, and `SessionEnd` hooks (`hooks/claude-hooks.json`). In Claude Code and Cowork, call `getServerCapabilities` before any other Seller tool; the successful result supplies the guard with a fresh live catalog. The guard admits only the exact public mutation tool advertised by a consistent live descriptor and rejects legacy or provider-private submit names. It stores no mutation business arguments. If the guard reports that capability expired, call `getServerCapabilities` again before continuing. Confirmation and private transaction state remain server-owned.
+The plugin installs no local hooks, scripts or other executable code; it contains only skills, documentation and the connector definition. The Trendyol server enforces the change flow above on every Claude surface: one public action tool → private preview → declared-mode confirmation through elicitation or a signed chat continuation → private execute. It rejects execution without a valid, unexpired confirmation bound to the same seller, preview and request, and it accepts each confirmation only once.
 
-- The hook runs only in **Claude Code 2.1.295 or later and Cowork**. Claude Desktop chat and claude.ai chat do not run plugin hooks.
-- The guard covers the plugin's own `trendyol-seller` connector and claude.ai connector names containing `Trendyol`, case-insensitively: `Trendyol`, `TRENDYOL_SELLER`, `Trendyol_Satici_Paneli` and `Trendyol_Seller_Center` are covered. For arbitrary names, set `TRENDYOL_SELLER_CONNECTOR_NAMES=Magazam,Turkey_Sales` in the hook process environment (for example Claude Code user or managed settings `env`). Use the exact normalized connector name between `mcp__claude_ai_` and `__<tool>`; the list is comma-separated, has no wildcards, and must contain only known Seller connections. Unconfigured names without Trendyol stay outside the guard. Names containing `develop` or `integration` are excluded even if listed. This selects local guard coverage; it does not authenticate the server URL or seller identity.
-- If the plugin connector and a separate claude.ai Seller connector are both enabled, Claude sees every Seller tool twice; keeping one enabled is recommended. Capability state is isolated by connection namespace within the host session. Discover `getServerCapabilities` separately on each connection: discovery, expiration, and failure on one cannot admit or invalidate the other. Session end removes all connection records; updating from a shared-state hook requires fresh discovery.
-- The hook is an extra local check, not the main protection. On every supported mutation surface, the Trendyol server enforces one public action tool → private preview → declared-mode confirmation through elicitation or a signed chat continuation → private execute, and rejects execution without valid, unexpired, bound confirmation.
+If the plugin connector and a separate claude.ai Seller connector are both enabled, Claude sees every Seller tool twice; keeping one enabled is recommended. Claude checks the live capabilities on the connection it will use and keeps that one connection for the whole task.
 
 ## What the plugin runs, sends and fetches
 
 - **Connector:** one remote MCP server, `trendyol-seller`, at `https://seller-mcp-federation-gw.trendyol.com/claude/mcp`, declared in `.mcp.json`. Claude manages the OAuth sign-in and sends the access token only in the request's authorization header. The plugin package contains no credentials.
 - **Sends:** the tool arguments Claude builds from your request, such as date ranges, filters, barcodes and the new price or stock values. They go only to Trendyol-operated services.
 - **Fetches:** the results of your requests from Trendyol-operated services, limited to your seller account and its permissions.
-- **Runs locally:** only the mutation admission guard hook, in Claude Code and Cowork. It reads Seller MCP hook events and `config/seller-mutation-contract.json`, makes no network requests, and stores only capability metadata in a separate mode-`0600` file per connection under Claude's session scratchpad. It never stores credentials or mutation business arguments, and removes that state on `SessionEnd`.
+- **Runs locally:** nothing. The plugin installs no hooks, scripts or background processes.
 - **Does not:** add telemetry, contact third parties, or read files outside the plugin. Trendyol services keep operational and audit records as described in the privacy notice.
 
 Tool inputs and results are also processed by Anthropic within your Claude workspace. See [PRIVACY.md](PRIVACY.md) for details.
@@ -100,7 +96,6 @@ Tool inputs and results are also processed by Anthropic within your Claude works
 - **Authentication error or session expired:** reconnect from the same Connectors entry (Claude Code: `/mcp`), then continue in a new chat.
 - **Wrong store shown:** disconnect, connect again with the intended seller account and start a new chat.
 - **A change was accepted but is not visible yet:** price and stock updates are processed as a batch. Ask Claude to check the operation status.
-- **The guard hook blocked a mutation call:** refresh capabilities; the requested exact public action may no longer be advertised or the call may target a forbidden private/legacy tool.
 - **Connection, registration or server error:** contact support with the plugin version, your Claude surface and the sanitized error code.
 
 Never share tokens, passwords, authorization codes or raw customer data in chat or in a support request.

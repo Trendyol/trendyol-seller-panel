@@ -25,7 +25,7 @@ Keep a short summary of the seller's original request and suggest repeating it i
 
 When the tools are loaded:
 
-1. Call `getServerCapabilities` first. In Claude Code and Cowork the local guard requires this fresh result before any other Seller tool. Check [compatibility.md](../trendyol-seller-plugin/references/compatibility.md). Account actions require the live `seller.mutation` capability, readiness, access, and one internally consistent `mutation.actions[]` descriptor whose exact public tool is discovered.
+1. Call `getServerCapabilities` first. Check [compatibility.md](../trendyol-seller-plugin/references/compatibility.md). Account actions require the live `seller.mutation` capability, readiness, access, and one internally consistent `mutation.actions[]` descriptor whose exact public tool is discovered.
 2. Call `getSessionInfo`. It reports the authentication state only and carries no store name. The store name cannot be verified through this connection: say so if the seller asks which store is connected, and do not infer the name from reports, product brands or successful authentication. A store metrics report is not a profile lookup. This limitation does not block otherwise authorized read-only work. Do not show the numeric Seller ID or the store's own e-mail address or phone number; show the store's own tax number only when the seller explicitly asks for it. `verified: false` with credentials present means that permissions are checked on every data call; it does not mean that sign-in failed.
 3. Do not run a broad report or prepare a change preview just to verify the setup.
 
