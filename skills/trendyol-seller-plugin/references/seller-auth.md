@@ -4,15 +4,15 @@ Claude manages OAuth for the remote `trendyol-seller` connector and attaches the
 
 ## Strict connection
 
-The `/claude/mcp` endpoint challenges every tokenless request. Before the seller connects, Claude loads no Seller tools at all, so there is no in-chat helper call that can start sign-in. Missing Trendyol tools therefore usually mean the connector has not been connected in this account, or the chat was opened before connecting.
+The connector endpoint challenges every tokenless request. Before the seller connects, Claude loads no Seller tools at all, so there is no in-chat helper call that can start sign-in. Missing Trendyol tools therefore usually mean the connector has not been connected in this account, or the chat was opened before connecting.
 
 Give only the path for the seller's surface:
 
 - Claude Desktop and claude.ai: Settings → Plugins (Customize → Plugins) → Trendyol Seller Center → Connectors → `trendyol-seller` → Connect. Complete the Trendyol sign-in in the browser, then start a new chat with the pending request.
 - Team and Enterprise: an Owner first adds the connector for the organization; members then connect their own account.
-- Claude Code: `/mcp` → `trendyol-seller` → Authenticate.
+- Claude Code: MCP server list → `trendyol-seller` → Authenticate.
 
-Do not invent other menu paths, links or Connect buttons. Do not claim that a page opened or authentication succeeded without evidence. Never request a password, token, authorization code or Seller ID in chat. If the connection attempt reports a server, discovery or registration error, report that actual blocker instead of repeatedly asking the seller to sign in or reinstall.
+Do not invent other menu paths, links or Connect buttons. Do not claim that a page opened or authentication succeeded without evidence. Never request a password, token, authorization code or Seller ID in chat. If the connection attempt reports a server, discovery or registration error, report that actual blocker instead of repeatedly asking the seller to sign in.
 
 ## After connecting
 
@@ -22,7 +22,7 @@ When a requested read-only tool is available, call it directly; a missing capabi
 
 ## Expiry, reconnection and switching sellers
 
-- `SELLER_AUTH_MISSING`, `SELLER_AUTH_INVALID`, `SELLER_AUTH_EXPIRED` or `reauthenticationRequired: true`: reconnect from the same Connectors entry (Claude Code: `/mcp`), then continue in a new chat. Keep the pending request.
+- `SELLER_AUTH_MISSING`, `SELLER_AUTH_INVALID`, `SELLER_AUTH_EXPIRED` or `reauthenticationRequired: true`: reconnect from the same Connectors entry (Claude Code: the MCP server list), then continue in a new chat. Keep the pending request.
 - To switch sellers, disconnect the connector, connect again as the intended account and start a new chat. Check `getSessionInfo`; it does not return a store name, so do not confirm the switch by store name. A reported account mismatch must be resolved before any data call.
 
 Do not substitute web search, third-party articles or seller-panel navigation for missing account data. State that the data has not been retrieved; do not imply that the account has no records.

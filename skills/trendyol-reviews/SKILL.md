@@ -5,6 +5,8 @@ description: Reads, summarizes and analyzes themes in Trendyol product reviews a
 
 # Product and store reviews
 
+Use product-level rating summaries for products with a given average customer rating, and individual reviews for comments with a given star rating. For a storefront badge, use `trendyol-seller-badge-list`. If “3 yıldızlı ürünlerimi göster” could mean either a storefront badge or an average customer rating, clarify which before reading. If the live connection has no badge reads, use the customer rating and say so.
+
 ## Core rules
 
 - **Product reviews** and **store reviews** use different tools. Infer from the request which one the seller means. If it is ambiguous, ask briefly.

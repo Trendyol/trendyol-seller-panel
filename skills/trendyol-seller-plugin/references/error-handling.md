@@ -1,6 +1,6 @@
 # Seller error handling
 
-- `SELLER_AUTH_MISSING`, `SELLER_AUTH_INVALID`, `SELLER_AUTH_EXPIRED`: follow `seller-auth.md`; reconnect from the plugin's Connectors entry (Claude Code: `/mcp`) and continue in a new chat. Resume the pending read only after authentication succeeds and the Seller tools are loaded.
+- `SELLER_AUTH_MISSING`, `SELLER_AUTH_INVALID`, `SELLER_AUTH_EXPIRED`: follow `seller-auth.md`; reconnect from the plugin's Connectors entry (Claude Code: the MCP server list) and continue in a new chat. Resume the pending read only after authentication succeeds and the Seller tools are loaded.
 - `SELLER_AUTH_FORBIDDEN`: explain that the account or token lacks access.
 - `SELLER_GATEWAY_RATE_LIMITED`: use bounded backoff; never create an uncontrolled retry loop.
 - `SELLER_GATEWAY_TIMEOUT`: retry only a read, when appropriate, and with a bound.

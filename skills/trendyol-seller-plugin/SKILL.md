@@ -9,11 +9,11 @@ This adapter connects only to the authenticated Seller federation. Developer API
 
 ## First setup
 
-This Claude connector uses strict OAuth: no Seller tools load until the seller connects. When no Trendyol Seller tools are available, that usually means the connector is not connected yet; it is not a server failure or an incompatibility. Use the `trendyol-getting-started` skill when it is installed. Each seller connects their own Trendyol account; never ask for credentials or manufacture an authorization link.
+This Claude connector uses strict OAuth: no Seller tools load until the seller connects. When no Trendyol Seller tools are available, that usually means the connector is not connected yet; it is not a server failure or an incompatibility. Use the `trendyol-getting-started` skill when it is available. Each seller connects their own Trendyol account; never ask for credentials or manufacture an authorization link.
 
 - Claude Desktop and claude.ai: Settings → Plugins (Customize → Plugins) → Trendyol Seller Center → Connectors → `trendyol-seller` → Connect, complete the Trendyol sign-in in the browser, then start a new chat. An open chat does not gain the new tools.
 - Team and Enterprise: an Owner must first add the connector for the organization.
-- Claude Code: `/mcp` → `trendyol-seller` → Authenticate.
+- Claude Code: MCP server list → `trendyol-seller` → Authenticate.
 
 Keep a short summary of the pending request so the seller can repeat it in the new chat. Do not claim that a page opened or that the connection succeeded without evidence. If a connection attempt reports a server, discovery or registration error, report that blocker rather than asking the seller to sign in again. Follow [seller-auth.md](references/seller-auth.md) for recovery.
 

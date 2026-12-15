@@ -4,6 +4,8 @@ This guard applies only to Seller account mutations. Developer MCP is informatio
 
 ## Admission
 
+For price changes, match the seller's intended record to the effect of the live action. A general price-update description or a matching barcode and amount cannot distinguish the listing price from a campaign price or a scheduled tariff or badge price. When the conversation leaves the target open and the live connection offers more than one price action, clarify it before preparing a preview. If only the listing price action is available and the seller named no other target, name the listing price as the target. If its action is unavailable, keep that request pending without substituting another price action.
+
 Read the live `getServerCapabilities` response and current MCP tool list. A mutation is available only when:
 
 - the single `mutation` capability has `protocol: seller.mutation`, `enabled: true`, and `executionReady: true`;

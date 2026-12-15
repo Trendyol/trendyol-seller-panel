@@ -31,3 +31,5 @@ Tool names in this skill are discovery hints, not a fixed inventory. Call a tool
 - Use the same period when comparing types.
 - If a type returns empty, say "no coupons of this type". Do not confuse an error with an empty result.
 - If creating or editing coupons does not exist as an action in the live catalog, state clearly that you cannot do it.
+
+For participation in a coupon-themed campaign, use trendyol-seller-campaigns.

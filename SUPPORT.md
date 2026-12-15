@@ -2,7 +2,7 @@
 
 For help with a Trendyol Türkiye Seller account or plugin connection, sign in to Trendyol Seller Center and open Support. [Seller Center Support](https://partner.trendyol.com/support/info)
 
-Trendyol Academy publishes the installation and connection guides for both hosts. [ChatGPT plugin guide](https://akademi.trendyol.com/satici-bilgi-merkezi/detay/chatgpt-eklentisi-kurulumu) · [Claude plugin guide](https://akademi.trendyol.com/satici-bilgi-merkezi/detay/claude-eklentisi-kurulumu)
+Trendyol Academy publishes the connection guides for both hosts. [ChatGPT plugin guide](https://akademi.trendyol.com/satici-bilgi-merkezi/detay/chatgpt-eklentisi-kurulumu) · [Claude plugin guide](https://akademi.trendyol.com/satici-bilgi-merkezi/detay/claude-eklentisi-kurulumu)
 
 The public recording shows the ChatGPT plugin in use. [Demo video](https://academy.trendyol.com/seller-information-center/ro/content/demo-video?lang=en)
 
