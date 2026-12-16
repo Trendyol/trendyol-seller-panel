@@ -5,7 +5,7 @@ description: Reads Trendyol commission and tariff data, covering product commiss
 
 # Commission and tariffs
 
-Business Advisor provides read-only reports, including commission plans filtered by barcode. For an ambiguous barcode tariff request, ask whether the seller wants the commission plan report or the eligible group's price tiers before reading. If the live connection has no tariff group reads, use the report and say that group price tiers are not available through this connection. For the latter, use `trendyol-seller-rate-card-list`. An explicit request to schedule a group price belongs to `trendyol-seller-rate-card-scheduled-price-create`. Resolve the eligible group and barcode there, even after a report.
+Business Advisor provides read-only reports, including commission plans filtered by barcode. For an ambiguous barcode tariff request, ask whether the seller wants the commission plan report or the eligible group's price tiers before reading. If the live connection has no tariff group reads, use the report and say that group price tiers are not available through this connection. For the latter, use `trendyol-seller-rate-card-list`. An explicit request to schedule a group price belongs to `trendyol-seller-rate-card-scheduled-price`. Resolve the eligible group and barcode there, even after a report.
 
 Call `getStorefronts` once and always pass a returned `storefrontCode` (`defaultStorefrontCode` unless the seller picked another) wherever the live schema accepts it; never ask for a code or ID and add no other storefront field ([storefronts.md](../trendyol-seller-plugin/references/storefronts.md)).
 

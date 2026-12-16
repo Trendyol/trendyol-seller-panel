@@ -1,5 +1,5 @@
 ---
-name: trendyol-seller-badge-scheduled-price-create
+name: trendyol-seller-badge-scheduled-price
 description: Preview and create Trendyol Advantageous Product Badge (Avantajlı Ürün Etiketi / starred product badge) scheduled prices with seller confirmation before execution. Use when the seller wants to set, schedule, or apply a badge price for products in a badge group — not for regular catalog price/stock updates or product commission tariff (rate card) scheduled prices.
 ---
 
@@ -7,7 +7,7 @@ description: Preview and create Trendyol Advantageous Product Badge (Avantajlı 
 
 Apply the [core Seller skill](../trendyol-seller-plugin/SKILL.md) and [mutation guard](../trendyol-seller-plugin/references/mutation-guard.md). Every change follows **capability check → action discovery → current-value read → one exact public action tool → gateway-selected elicitation or guarded chat continuation → result reporting**.
 
-Use this skill only for **Avantajlı Ürün Etiketi (storefront badge)** scheduled price creation. For a registered campaign price use `trendyol-seller-campaigns`. For regular product price/stock updates use `trendyol-product-updates`; for Product Commission Tariff (rate card) scheduled prices use `trendyol-seller-rate-card-scheduled-price-create`.
+Use this skill only for **Avantajlı Ürün Etiketi (storefront badge)** scheduled price creation. For a registered campaign price use `trendyol-seller-campaigns`. For regular product price/stock updates use `trendyol-product-updates`; for Product Commission Tariff (rate card) scheduled prices use `trendyol-seller-rate-card-scheduled-price`.
 
 Require a scheduled badge price request or established badge pricing context. If this is the only available price action and the target is unclear, ask which price the seller means before any preview.
 

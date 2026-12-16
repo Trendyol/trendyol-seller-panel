@@ -44,7 +44,7 @@ Call `getRateCardProducts` with the required `rateCardPriceGroup` (`groupId`) an
   - Commission values in `divisionCommissions` are read-only display data, never write inputs.
 - Report prices in TL (TRY), dates in Türkiye time (`dd.MM.yyyy HH:mm`), and any existing `scheduledPrices` exactly as returned.
 
-Use `trendyol-seller-rate-card-scheduled-price-create` when the seller explicitly requests a tariff schedule. For the commission on a registered campaign product, use `trendyol-seller-campaigns`.
+Use `trendyol-seller-rate-card-scheduled-price` when the seller explicitly requests a tariff schedule. For the commission on a registered campaign product, use `trendyol-seller-campaigns`.
 
 ## Output
 

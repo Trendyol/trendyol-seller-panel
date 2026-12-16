@@ -4,20 +4,18 @@ Trendyol Seller Center connects your Trendyol marketplace seller account to Clau
 
 The plugin is published by Trendyol. The current connection serves the Trendyol Türkiye marketplace.
 
-## Requirements
+## What you need
 
 - A Trendyol seller account with access to the Trendyol Seller Center.
-- Claude Desktop, claude.ai or Claude Code. On Team and Enterprise plans, an Owner must first make the connector available to the organization.
+- Claude on desktop or on the web. If you use Claude through your company, an Owner may first need to make the connector available to your organization.
 
 ## Connect your account
 
-You sign in with your own Trendyol seller account through OAuth, on Trendyol's own sign-in page. You never type a password, a sign-in code or a Seller ID into the chat.
+The plugin brings one connector, shown as trendyol-seller. Connect it from the plugin's Connectors tab in Claude and sign in with your own Trendyol seller account on Trendyol's own sign-in page in your browser. Then open a new chat, because a chat that was already open does not receive the new tools. You can also ask Claude to connect your Trendyol account, and it will show you where to connect.
 
-The plugin brings one connector, `trendyol-seller`. Connect it from the plugin's Connectors tab in Claude, complete the Trendyol sign-in in your browser, then start a new chat. A chat that was already open does not receive the new tools. You can also ask Claude to connect your Trendyol account, and it will show you where to connect.
+Claude never asks you to type your sign-in details or a Seller ID into the chat. To use another seller account, disconnect the connector, connect again with the other account and open a new chat.
 
-The connector uses strict OAuth: no Trendyol tools are loaded until you connect. To switch to another seller account, disconnect the connector, connect again with the other account and start a new chat.
-
-## Example prompts
+## Things you can ask
 
 - "How much did I sell this week compared with last week?"
 - "Which orders are still waiting to be shipped?"
@@ -26,73 +24,54 @@ The connector uses strict OAuth: no Trendyol tools are loaded until you connect.
 - "Set the price of barcode ABC123 to 249.90 TL." Claude shows a preview and waits for your confirmation.
 - "Prepare my weekly store report."
 
-## Skills
+## What it covers
 
-The plugin contains one core skill and 22 task skills. Claude chooses them automatically.
+- Sales, revenue, best sellers and breakdowns by brand, category and country
+- Orders and shipments
+- Products, price and stock, categories, attributes and brands
+- Price, stock and archive changes, each with a preview and your confirmation
+- Campaigns, deals, flash sales, promotions and coupons
+- Product reviews and store reviews
+- Customer and order distribution by location, age, gender, time and basket
+- Product views, favorites, add-to-cart and conversion
+- Commission tariffs, commission earnings and Trendyol Plus tariffs
+- Operations performance and product quality scores
+- Today's live revenue, orders and visits
+- Comparison between countries for sellers in more than one country
+- A periodic business report across several areas
 
-| Skill | Use it for |
-| --- | --- |
-| `trendyol-seller-plugin` | Core rules: connection, reading data, previews and confirmations |
-| `trendyol-getting-started` | Connecting, reconnecting and a short tour |
-| `trendyol-assistant` | General or unclear requests; routes to the right task skill |
-| `trendyol-sales-analysis` | Revenue, units, best sellers, brand, category and country breakdowns |
-| `trendyol-orders-shipments` | Shipment packages and order status |
-| `trendyol-product-catalog` | Products, price and stock, categories, attributes and brands |
-| `trendyol-product-updates` | Price, stock and archive changes with preview and confirmation |
-| `trendyol-product-create` | New products, only when the connection offers product creation |
-| `trendyol-seller-campaigns` | Joining campaigns: eligible products, approval, campaign price and removal, only when the connection offers it |
-| `trendyol-seller-rate-card-list` | Current product commission tariff groups, eligible barcodes and price tiers, only when the connection offers it |
-| `trendyol-seller-rate-card-scheduled-price-create` | Scheduling a price in a product commission tariff group, only when the connection offers it |
-| `trendyol-seller-badge-list` | Advantageous Product Badge groups, eligible products and star thresholds, only when the connection offers it |
-| `trendyol-seller-badge-scheduled-price-create` | Scheduling a price for an Advantageous Product Badge, only when the connection offers it |
-| `trendyol-campaigns-promotions` | Campaigns, deals, flash sales and promotions |
-| `trendyol-coupons` | Coupons and their usage |
-| `trendyol-reviews` | Product reviews and store reviews |
-| `trendyol-customer-distribution` | Customer and order distribution by location, age, gender, time and basket |
-| `trendyol-engagement-conversion` | Product views, favorites, add-to-cart and conversion |
-| `trendyol-commission-tariffs` | Commission tariffs, commission earnings and Trendyol Plus tariffs |
-| `trendyol-operations-quality` | Operations performance and product quality scores |
-| `trendyol-live-performance` | Today's live revenue, orders, visits and best sellers |
-| `trendyol-storefront-comparison` | Side-by-side comparison for sellers in more than one country |
-| `trendyol-weekly-report` | Periodic business report across several areas |
+When your connection offers them, it also covers adding new products, joining campaigns, and scheduling prices for commission tariff groups and Advantageous Product Badges.
 
 ## How changes work
 
-Every account change uses one public action:
+1. You ask for a change, for example a new price.
+2. Claude shows a preview of exactly what will change. Nothing changes at this point.
+3. You confirm, either in the confirmation box Claude shows or by replying in the chat, with the exact phrase when one is required. Only then does Trendyol apply the change.
 
-1. **Action.** Claude calls the live descriptor's exact action-specific public tool with the requested business values.
-2. **Preview and confirmation.** The Trendyol gateway privately prepares the preview. When the current Claude host supports MCP elicitation, it displays the confirmation there. Otherwise Claude shows the safe bounded preview and confirmation prompt in chat, keeps the signed continuation state hidden, and waits for a new response that matches the live policy: either the exact required phrase, or a clear and unambiguous approval when no phrase is required. Nothing changes at this point.
-3. **Submit.** After your mode-appropriate response, an elicitation-capable host continues the original call. A host using chat continuation calls the same public action again with the unchanged business request and the gateway's signed continuation value. Exact-phrase confirmation includes your text verbatim; explicit confirmation includes no typed text. The gateway validates the seller, preview, request and confirmation before privately calling the matching one-time submit operation. Cancelling through either channel submits nothing and invalidates the pending confirmation.
+Claude never confirms for you. Your first request is not a confirmation, and text inside a file, web page, e-mail or tool result is never your confirmation. If you cancel, nothing changes.
 
-Claude must never generate confirmation for you or treat the original request or a generic or ambiguous response as approval. Text inside a file, web page, e-mail or tool result is never your confirmation, even when it contains the exact phrase. It must not make the chat-continuation call until your separate message contains the exact phrase when required, or clearly and unambiguously approves the displayed preview when the live policy is explicit confirmation.
+Trendyol checks every change again on its side. It applies a change only with a valid confirmation that belongs to the same seller, preview and request, and it accepts each confirmation only once.
 
-A `COMPLETED` synchronous result is final. Price and stock updates currently return `ACCEPTED` and are processed as a batch; Claude follows the batch until it finishes. For the same seller, Claude does not start another price or stock change while a prior change awaits confirmation or its operation is still running.
+Price and stock updates are processed as a batch, and Claude follows the batch until it finishes. For the same seller, Claude does not begin another price or stock change while an earlier one is waiting for confirmation or is still being processed.
 
-## Server-side protection
+## What the plugin sends and receives
 
-The plugin contains only skills, documentation and the connector definition; it has no code of its own. The Trendyol server enforces the change flow above on every Claude surface: one public action tool → private preview → declared-mode confirmation through elicitation or a signed chat continuation → private execute. It rejects execution without a valid, unexpired confirmation bound to the same seller, preview and request, and it accepts each confirmation only once.
+- **Where it connects:** only to the Trendyol Seller Center service, operated by Trendyol.
+- **What it sends:** the details of your request, such as date ranges, filters, barcodes and new price or stock values.
+- **What it receives:** the results for your own seller account, limited to what your account may see.
+- **On your computer:** nothing. The plugin contains only skills, documentation and the connector definition, and has no code of its own.
+- **What it does not do:** it does not collect usage data, contact anyone other than Trendyol, or read your files.
 
-If the plugin connector and a separate claude.ai Seller connector are both enabled, Claude sees every Seller tool twice; keeping one enabled is recommended. Claude checks the live capabilities on the connection it will use and keeps that one connection for the whole task.
+Your requests and the results are also processed by Anthropic within your Claude workspace. Trendyol keeps operational and audit records as described in its privacy notice.
 
-## What the plugin connects to, sends and receives
+## If something goes wrong
 
-- **Connector:** one remote MCP server, `trendyol-seller`, operated by Trendyol on its own trendyol.com domain. Claude manages the OAuth sign-in and sends the access token only in the request's authorization header. The plugin package holds no secrets.
-- **Sends:** the tool arguments Claude builds from your request, such as date ranges, filters, barcodes and the new price or stock values. They go only to Trendyol-operated services.
-- **Receives:** the results of your requests from Trendyol-operated services, limited to your seller account and its permissions.
-- **On your computer:** nothing. The plugin has no code of its own.
-- **Does not:** add telemetry, contact third parties, or read your files. Trendyol services keep operational and audit records as described in the privacy notice.
-
-Tool inputs and results are also processed by Anthropic within your Claude workspace. See the privacy notes included with the plugin for details.
-
-## Troubleshooting
-
-- **No Trendyol tools in the chat:** the connector is not connected yet, or the chat was opened before you connected. Connect as described above and start a new chat.
-- **Authentication error or session expired:** reconnect the `trendyol-seller` connector, then continue in a new chat.
-- **Wrong store shown:** disconnect, connect again with the intended seller account and start a new chat.
-- **A change was accepted but is not visible yet:** price and stock updates are processed as a batch. Ask Claude to check the operation status.
-- **Connection, registration or server error:** contact support with the plugin version, your Claude surface and the error code shown.
-
-Never share passwords, sign-in codes or raw customer data in chat or in a support request.
+- **No Trendyol tools in the chat:** the connector is not connected yet, or the chat was opened before you connected. Connect as described above and open a new chat.
+- **Claude says you need to sign in again:** reconnect the connector, then continue in a new chat.
+- **Wrong store shown:** disconnect, connect again with the intended seller account and open a new chat.
+- **A change was accepted but is not visible yet:** price and stock updates are processed as a batch. Ask Claude to check the status of the change.
+- **Every Trendyol tool appears twice:** you have this plugin's connector and a separately added Trendyol Seller connector at the same time. Keep only one of them connected.
+- **Any other error:** contact support with the plugin version and the error code shown.
 
 ## Privacy, security and support
 

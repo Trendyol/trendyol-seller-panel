@@ -33,9 +33,9 @@ Tool names in this table are discovery hints, not a fixed inventory. Call a tool
 | Views, favorites, add-to-cart, conversion | trendyol-engagement-conversion | `getInteractions*` |
 | General commission plans, tariffs, Trendyol Plus | trendyol-commission-tariffs | `getProductCommissionPlans*`, `getTrendyolPlusTariff*` |
 | Current product commission tariff groups, eligible barcodes, price tiers and 3/4/7-day sections | `trendyol-seller-rate-card-list` | Scout tariff groups and products |
-| Schedule or replace a price in a product commission tariff group | `trendyol-seller-rate-card-scheduled-price-create` | exact live Scout tariff price action |
+| Schedule or replace a price in a product commission tariff group | `trendyol-seller-rate-card-scheduled-price` | exact live Scout tariff price action |
 | Advantageous Product Badge groups, eligible products, star thresholds or discount opportunities | `trendyol-seller-badge-list` | Scout badge groups and products |
-| Schedule or replace a price for an Advantageous Product Badge | `trendyol-seller-badge-scheduled-price-create` | exact live Scout badge price action |
+| Schedule or replace a price for an Advantageous Product Badge | `trendyol-seller-badge-scheduled-price` | exact live Scout badge price action |
 | Operations KPIs and targets, product quality performance (closed products) | trendyol-operations-quality | `getOperations`, `getZones`, `getProductQualityPerformance*` |
 | Overall status, weekly or monthly summary | trendyol-weekly-report | several domains |
 | Comparing countries or storefronts | trendyol-storefront-comparison | one call per storefront |

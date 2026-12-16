@@ -7,7 +7,7 @@ description: Read Trendyol Advantageous Product Badge (Avantajlı Ürün Etiketi
 
 Apply the [core Seller skill](../trendyol-seller-plugin/SKILL.md), [read workflow](../trendyol-seller-plugin/references/seller-read-workflow.md), and [storefront rules](../trendyol-seller-plugin/references/storefronts.md).
 
-Use this skill for **Avantajlı Ürün Etiketi (storefront badge / starred product)** group and product lookups. For Product Commission Tariffs (rate cards) use `trendyol-seller-rate-card-list`; for campaign participation use `trendyol-seller-campaigns` and for campaign or flash-sale performance use `trendyol-campaigns-promotions`. Customer ratings and star reviews belong to `trendyol-reviews`. Use `trendyol-seller-badge-scheduled-price-create` for an explicit badge price schedule.
+Use this skill for **Avantajlı Ürün Etiketi (storefront badge / starred product)** group and product lookups. For Product Commission Tariffs (rate cards) use `trendyol-seller-rate-card-list`; for campaign participation use `trendyol-seller-campaigns` and for campaign or flash-sale performance use `trendyol-campaigns-promotions`. Customer ratings and star reviews belong to `trendyol-reviews`. Use `trendyol-seller-badge-scheduled-price` for an explicit badge price schedule.
 
 If “3 yıldızlı ürünlerimi göster” could refer to a badge or a customer rating, ask which the seller means before any group lookup. For customer ratings use `trendyol-reviews`. If the seller already specified the badge or the conversation establishes it, carry the requested tier into the product lookup.
 
