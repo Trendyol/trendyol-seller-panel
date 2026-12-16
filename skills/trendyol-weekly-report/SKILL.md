@@ -33,6 +33,6 @@ Make only the calls each section needs. The tool names in parentheses are discov
 
 ## Format
 
-- Title, e.g. "Trendyol Weekly Report — <storefront name> — 11–17 Oct 2026", written in the seller's language.
+- Title, e.g. "Trendyol Weekly Report — Türkiye — 11–17 Oct 2026", written in the seller's language.
 - Each section is 2–4 lines or a small table. The whole report should be readable on one screen.
 - If the seller asks, you can also prepare the report as a shareable document or artifact. Keep the content limited to the same data.

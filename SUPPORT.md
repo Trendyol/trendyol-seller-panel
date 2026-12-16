@@ -1,17 +1,13 @@
 # Support
 
-For help with a Trendyol Türkiye Seller account or plugin connection, sign in to Trendyol Seller Center and open Support. [Seller Center Support](https://partner.trendyol.com/support/info)
+For help with your Trendyol seller account or with this plugin, contact Trendyol Seller Center Support from your Seller Center account.
 
-Trendyol Academy publishes the connection guides for both hosts. [ChatGPT plugin guide](https://akademi.trendyol.com/satici-bilgi-merkezi/detay/chatgpt-eklentisi-kurulumu) · [Claude plugin guide](https://akademi.trendyol.com/satici-bilgi-merkezi/detay/claude-eklentisi-kurulumu)
+When you report a problem, include:
 
-The public recording shows the ChatGPT plugin in use. [Demo video](https://academy.trendyol.com/seller-information-center/ro/content/demo-video?lang=en)
+- The plugin version
+- The Claude app you use: Claude Desktop, claude.ai or Claude Code
+- What you asked and what happened
+- The date and time
+- The error code shown, if any
 
-Include the following information when reporting a problem.
-
-- Plugin version
-- Client and client version
-- Seller MCP server name and reported authentication/tool/mutation contract versions
-- Reproduction steps
-- Sanitized error code
-
-Do not include Seller tokens, authorization headers, customer personal data, or raw Seller payloads.
+Never include passwords, sign-in codes, customer personal data or raw account data.
