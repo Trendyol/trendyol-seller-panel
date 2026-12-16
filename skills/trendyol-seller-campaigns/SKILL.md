@@ -11,6 +11,7 @@ Use the [core Seller skill](../trendyol-seller-plugin/SKILL.md) on the authentic
 
 - “Which of my products can I add to the flash campaign?” asks about eligibility here. “How much revenue did the flash campaign generate?” belongs to `trendyol-campaigns-promotions`. A report row is not evidence of enrollment.
 - A price, commission or approval **on a campaign product** belongs here. A regular listing price change belongs to `trendyol-product-updates`, catalog approval to `trendyol-product-catalog`, general commission plans to `trendyol-commission-tariffs`, and coupon usage to `trendyol-coupons`.
+- Do not ask for a price when checking campaign information or approval status, submitting products without a price step, or removing products.
 - Use the campaign report for a standalone “Show me my active campaigns”. If “Show me my campaigns” remains ambiguous in context, ask: “Would you like to see campaigns you can join, campaigns you have joined, or campaign sales performance?” For a mixed request, route each part by its purpose. Campaign creation is outside this skill.
 
 ## Choose the read
@@ -30,7 +31,9 @@ Lists start at `page: 0`, with up to ten entries per page. Use the returned `pag
 
 ## Choose the action by list, selection and price intent
 
-Read the chosen campaign's overview and the relevant product list before changing it. For removal by status, start with the removal options. Do not offer changes to an ended campaign. For an eligible listing, setting a draft price also submits it for approval. Clarify participation intent if the seller asked only about price. If product selection or the price effect is unclear, clarify it before requesting a preview.
+Read the chosen campaign's overview and the relevant product list before changing it. For removal by status, start with the removal options. Do not offer changes to an ended campaign. If the product selection is ambiguous, resolve it before requesting a preview.
+
+Only when setting or changing a price, check that the seller's request or prior context identifies the campaign price. If the target is unclear, ask which price the seller means before any preview, even if only a campaign price action is available. Resolve any uncertainty about the resulting price before previewing the change. Setting a draft price for an eligible listing also submits it for approval. If the seller asked only about price, clarify whether they want to participate.
 
 | Product scope and seller's intent | Guide |
 | --- | --- |

@@ -4,7 +4,7 @@ This guard applies only to Seller account mutations. Developer MCP is informatio
 
 ## Admission
 
-For price changes, match the seller's intended record to the effect of the live action. A general price-update description or a matching barcode and amount cannot distinguish the listing price from a campaign price or a scheduled tariff or badge price. When the conversation leaves the target open and the live connection offers more than one price action, clarify it before preparing a preview. If only the listing price action is available and the seller named no other target, name the listing price as the target. If its action is unavailable, keep that request pending without substituting another price action.
+For price changes, use the seller's explicit target first, then the established pricing context. A general price-update description, barcode and amount alone leave the target open. If the target is unclear, default to the listing price only when it is the sole available price action. State that price type before the usual preview and confirmation. In all other ambiguous cases with a price action, ask which price the seller means before any preview, even if only Scout or Campaign is available. If no price action is available or the requested action is missing, report the limitation and keep the request pending without substituting another price action.
 
 Read the live `getServerCapabilities` response and current MCP tool list. A mutation is available only when:
 

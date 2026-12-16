@@ -9,6 +9,8 @@ Apply the [core Seller skill](../trendyol-seller-plugin/SKILL.md) and [mutation 
 
 Use this skill only for **Ürün Komisyon Tarifesi (rate card)** scheduled price creation. For a registered campaign price use `trendyol-seller-campaigns`. For regular product price/stock updates use `trendyol-product-updates`; for Advantageous Product Badge scheduled prices use `trendyol-seller-badge-scheduled-price-create`.
 
+Require a scheduled tariff price request or established tariff pricing context. If this is the only available price action and the target is unclear, ask which price the seller means before any preview.
+
 Use Claude tool discovery on the current Seller connection to find the separately exposed Scout reads in the full catalog. Inspect the live schema and call the exact direct tool. Follow the [read workflow](../trendyol-seller-plugin/references/seller-read-workflow.md) for pagination and completeness.
 
 ## Resolve the action and the full selection
