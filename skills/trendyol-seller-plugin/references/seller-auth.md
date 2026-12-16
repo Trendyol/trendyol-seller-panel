@@ -1,6 +1,6 @@
 # Seller authentication (Claude)
 
-Claude manages OAuth for the remote `trendyol-seller` connector and attaches the bearer token to every MCP request. The plugin contains no credentials. Seller identity comes from the trusted Seller gateway; permissions are enforced again on each backend data request. Do not interpret tokens locally.
+Claude manages OAuth for the remote `trendyol-seller` connector and attaches the bearer token to every MCP request. The plugin holds no secrets. Seller identity comes from the trusted Seller gateway; permissions are enforced again on each backend data request. Do not interpret tokens locally.
 
 ## Strict connection
 
@@ -8,15 +8,15 @@ The connector endpoint challenges every tokenless request. Before the seller con
 
 Give only the path for the seller's surface:
 
-- Claude Desktop and claude.ai: Settings → Plugins (Customize → Plugins) → Trendyol Seller Center → Connectors → `trendyol-seller` → Connect. Complete the Trendyol sign-in in the browser, then start a new chat with the pending request.
-- Team and Enterprise: an Owner first adds the connector for the organization; members then connect their own account.
+- Claude Desktop and claude.ai: Plugins page (Customize → Plugins) → Trendyol Seller Center → Connectors → `trendyol-seller` → Connect. Complete the Trendyol sign-in in the browser, then start a new chat with the pending request.
+- Team and Enterprise: an Owner first makes the connector available to the organization; members then connect their own account.
 - Claude Code: MCP server list → `trendyol-seller` → Authenticate.
 
 Do not invent other menu paths, links or Connect buttons. Do not claim that a page opened or authentication succeeded without evidence. Never request a password, token, authorization code or Seller ID in chat. If the connection attempt reports a server, discovery or registration error, report that actual blocker instead of repeatedly asking the seller to sign in.
 
 ## After connecting
 
-In the new chat, find the Seller tools through Claude's tool search. Call `getServerCapabilities` first and check [compatibility.md](compatibility.md), then call `getSessionInfo`. `verified: false` with credentials present means permissions are checked per data call, not that login failed. `getSessionInfo` does not return a store name, and the store name cannot be verified through this connection: say so if the seller asks which store is connected, and do not infer the name from reports, product brands or successful authentication. A store metrics report is not a profile lookup. This limitation does not block otherwise authorized read-only work. Do not echo a numeric Seller ID. Verify access with the narrowest safe read-only lookup, not a broad report or a mutation preview. A successful data response establishes access for that request.
+In the new chat, find the Seller tools through Claude's tool search. Call `getServerCapabilities` first and check [compatibility.md](compatibility.md), then call `getSessionInfo`. `verified: false` while the session is authenticated means permissions are checked per data call, not that login failed. `getSessionInfo` does not return a store name, and the store name cannot be verified through this connection: say so if the seller asks which store is connected, and do not infer the name from reports, product brands or successful authentication. A store metrics report is not a profile lookup. This limitation does not block otherwise authorized read-only work. Do not echo a numeric Seller ID. Verify access with the narrowest safe read-only lookup, not a broad report or a mutation preview. A successful data response establishes access for that request.
 
 When a requested read-only tool is available, call it directly; a missing capability helper does not block an explicitly read-only direct tool. Account actions still require a live compatible action descriptor and exact public tool. The gateway privately prepares the preview and uses MCP elicitation when the host supports it; otherwise it returns `CONFIRMATION_REQUIRED`. Show only its `confirmationPrompt` and bounded `preview`, never its opaque `requestState`, then require the guarded same-tool chat continuation after a new response that matches the declared confirmation mode. Connecting an account is not permission to execute a mutation.
 

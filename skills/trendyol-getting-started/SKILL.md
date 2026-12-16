@@ -1,6 +1,6 @@
 ---
 name: trendyol-getting-started
-description: Connect a Trendyol seller account to Claude, verify the connection and give a short tour of what is possible. Use for requests to connect, set up, sign in, reconnect after a dropped connection, switch accounts or learn what the assistant can do, and whenever the Trendyol tools are not visible.
+description: Connect a Trendyol seller account to Claude, verify the connection and give a short tour of what is possible. Use for requests to connect, get started, sign in, reconnect after a dropped connection, switch accounts or learn what the assistant can do, and whenever the Trendyol tools are not visible.
 ---
 
 # Trendyol Seller Center — Getting started
@@ -11,12 +11,12 @@ This skill connects the seller for the first time, verifies the connection and l
 
 Search for the Trendyol Seller tools (for example `getSessionInfo`, `getServerCapabilities`, `getStorefronts`) with the host's tool search. This connection uses strict OAuth: no Seller tool loads before the seller connects. Missing tools usually mean that the connector is not connected yet. Do not interpret it as a server error or an incompatibility.
 
-## 2. If the tools are missing, give the connection steps
+## 2. If the tools are missing, show where to connect
 
-Give only the step for the surface the seller uses:
+Give only the path for the surface the seller uses:
 
-- **Claude Desktop / claude.ai:** Settings → Plugins (Customize → Plugins) → Trendyol Seller Center (the plugin's display name) → **Connectors** tab → `trendyol-seller` → **Connect**. The seller signs in with their own account on the Trendyol sign-in page that opens in the browser, then starts a **new chat**. Connecting does not add tools to an open chat.
-- **Team/Enterprise:** an Owner must first add the connector to the organization. If it is not listed, the seller should contact their administrator.
+- **Claude Desktop / claude.ai:** Plugins page (Customize → Plugins) → Trendyol Seller Center (the plugin's display name) → **Connectors** tab → `trendyol-seller` → **Connect**. The seller signs in with their own account on the Trendyol sign-in page that opens in the browser, then starts a **new chat**. Connecting does not add tools to an open chat.
+- **Team/Enterprise:** an Owner must first make the connector available to the organization. If it is not listed, the seller should contact their administrator.
 - **Claude Code:** MCP server list → `trendyol-seller` → **Authenticate**.
 
 Keep a short summary of the seller's original request and suggest repeating it in the new chat. Do not claim that the sign-in page opened or that the connection succeeded without evidence. If the connection attempt reports a registration, discovery or server error, relay that error. Do not ask the seller to sign in again and again.
@@ -26,8 +26,8 @@ Keep a short summary of the seller's original request and suggest repeating it i
 When the tools are loaded:
 
 1. Call `getServerCapabilities` first. Check [compatibility.md](../trendyol-seller-plugin/references/compatibility.md). Account actions require the live `seller.mutation` capability, readiness, access, and one internally consistent `mutation.actions[]` descriptor whose exact public tool is discovered.
-2. Call `getSessionInfo`. It reports the authentication state only and carries no store name. The store name cannot be verified through this connection: say so if the seller asks which store is connected, and do not infer the name from reports, product brands or successful authentication. A store metrics report is not a profile lookup. This limitation does not block otherwise authorized read-only work. Do not show the numeric Seller ID or the store's own e-mail address or phone number; show the store's own tax number only when the seller explicitly asks for it. `verified: false` with credentials present means that permissions are checked on every data call; it does not mean that sign-in failed.
-3. Do not run a broad report or prepare a change preview just to verify the setup.
+2. Call `getSessionInfo`. It reports the authentication state only and carries no store name. The store name cannot be verified through this connection: say so if the seller asks which store is connected, and do not infer the name from reports, product brands or successful authentication. A store metrics report is not a profile lookup. This limitation does not block otherwise authorized read-only work. Do not show the numeric Seller ID or the store's own e-mail address or phone number; show the store's own tax number only when the seller explicitly asks for it. `verified: false` while the session is authenticated means that permissions are checked on every data call; it does not mean that sign-in failed.
+3. Do not run a broad report or prepare a change preview just to verify the connection.
 
 ## 4. Marketplace scope
 

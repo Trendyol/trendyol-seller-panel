@@ -11,17 +11,17 @@ Other storefronts publish their own notices.
 
 Depending on the request and the connected account's permissions, Trendyol processes the instructions and parameters sent through Seller MCP, the authenticated seller account identifier, storefront data, and relevant business data such as products, stock, prices, sales, orders, shipments, campaigns, reviews and operational metrics. The integration notice also covers access and connection records, tool and action usage records, application and interface information, IP addresses and network-level technical records.
 
-OAuth access tokens and related credentials are authentication secrets. The plugin does not place them in model-visible tool arguments or results and does not store them in the plugin package. Claude manages the connector's OAuth credentials and sends the access token to the Seller federation only in the authorization header.
+OAuth access tokens and related sign-in data are authentication secrets. The plugin does not place them in model-visible tool arguments or results and does not store them in the plugin package. Claude manages the connector's OAuth sign-in and sends the access token to the Seller federation only in the authorization header.
 
 ## Purposes
 
 Trendyol uses this data to authenticate and authorize the connected seller, carry out requested workflows and confirmed actions, secure the service, diagnose technical issues, and monitor and improve service performance. The Türkiye notice identifies necessity for entering into or performing the contract and necessity for Trendyol's legitimate interests as the legal bases described in the integration section.
 
-The Trendyol seller ID is used to identify the active Seller account and enforce account-scoped authorization. It is not an OAuth credential and must not be used to access another Seller account.
+The Trendyol seller ID is used to identify the active Seller account and enforce account-scoped authorization. It is not an OAuth authentication secret and must not be used to access another Seller account.
 
 ## Recipients and processing locations
 
-Trendyol-operated services process tool calls and return results to the connected host. The seller notice describes sharing the data necessary to provide the service and carry out authorized actions with the software, integration and AI providers involved, within the permissions granted by the seller. Tool inputs and results may be processed by Anthropic through the connected Claude host under the applicable host and workspace terms and controls. Section 3 of the Türkiye notice describes domestic and international transfers. The plugin must not forward raw Seller responses or credentials to unrelated tools or providers.
+Trendyol-operated services process tool calls and return results to the connected host. The seller notice describes sharing the data necessary to provide the service and carry out authorized actions with the software, integration and AI providers involved, within the permissions granted by the seller. Tool inputs and results may be processed by Anthropic through the connected Claude host under the applicable host and workspace terms and controls. Section 3 of the Türkiye notice describes domestic and international transfers. The plugin must not forward raw Seller responses or authentication secrets to unrelated tools or providers.
 
 ## Retention
 
@@ -35,6 +35,6 @@ For personal data processed by Trendyol in Türkiye, the notice explains how to 
 
 ## Data minimization and restricted data
 
-Shipment output uses a server-side field allowlist at every detail level, including `full`. Buyer names, delivery and invoice addresses, contact details, and tax and identity numbers are excluded. In other workflows, disclose personal information only when the live tool returns a permitted field, the seller explicitly asks for it, and the task requires it. Government identity numbers, customer tax identifiers, precise coordinates, payment-card data, passwords, API keys, MFA or OTP codes, and other credentials must stay out of chat inputs and results. Show the store's own tax number only on explicit request if a supported tool returns it.
+Shipment output uses a server-side field allowlist at every detail level, including `full`. Buyer names, delivery and invoice addresses, contact details, and tax and identity numbers are excluded. In other workflows, disclose personal information only when the live tool returns a permitted field, the seller explicitly asks for it, and the task requires it. Government identity numbers, customer tax identifiers, precise coordinates, payment-card data, passwords, API keys, MFA or OTP codes, and other authentication secrets must stay out of chat inputs and results. Show the store's own tax number only on explicit request if a supported tool returns it.
 
 When results must be compared elsewhere, use only non-identifying derived facts required for the comparison.

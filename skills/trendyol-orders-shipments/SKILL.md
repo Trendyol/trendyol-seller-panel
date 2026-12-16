@@ -27,7 +27,7 @@ description: Review Trendyol shipment packages, including package counts, prepar
 
 ## Presentation
 
-- Lead with the package count and its scope. For example, "42 Trendyol Türkiye packages that originated on 9–15 October have the current status <status>."
+- Lead with the package count and its scope. For example, "42 Trendyol Türkiye packages that originated on 9–15 October currently have the requested status."
 - Show the returned package and order numbers, order creation date, shipment status, and tracking number when relevant.
 - End with the applied shipment date range, status filter, storefront, and completeness.
 - Base delay risk only on the returned dates. Do not invent deadline rules.

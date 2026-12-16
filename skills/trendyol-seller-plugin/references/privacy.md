@@ -1,6 +1,6 @@
 # Privacy and data boundary
 
-## Seller credentials
+## Seller authentication secrets
 
 OAuth access tokens are managed by the host and sent only in the remote MCP Authorization header. Seller identity is resolved by the server; there is no client-side Seller ID setting. Never put them in chat, tool arguments, generated files, logs, or Developer MCP calls.
 
