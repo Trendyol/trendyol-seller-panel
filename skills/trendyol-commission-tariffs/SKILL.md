@@ -1,9 +1,11 @@
 ---
 name: trendyol-commission-tariffs
-description: Reads Trendyol commission and tariff data, covering product commission plans (commission tariffs), the commission earnings summary, commission by brand and category, and Trendyol Plus tariffs. Use for requests about commission rates, the commission in a category, the commission earnings summary or the Plus tariff.
+description: Reads Trendyol commission and tariff data, covering product commission plans (commission tariffs), the commission earnings summary, commission by brand and category, and Trendyol Plus tariffs. Use for requests about commission rates, the commission in a category, the commission earnings summary or the Plus tariff. Current tariff group eligibility, barcode price tiers and 3/4-day tariff sections belong to trendyol-seller-rate-card-list.
 ---
 
 # Commission and tariffs
+
+Business Advisor provides read-only reports, including commission plans filtered by barcode. For an ambiguous barcode tariff request, ask whether the seller wants the commission plan report or the eligible group's price tiers before reading. If the live connection has no tariff group reads, use the report and say that group price tiers are not available through this connection. For the latter, use `trendyol-seller-rate-card-list`. An explicit request to schedule a group price belongs to `trendyol-seller-rate-card-scheduled-price-create`. Resolve the eligible group and barcode there, even after a report.
 
 Call `getStorefronts` once and always pass a returned `storefrontCode` (`defaultStorefrontCode` unless the seller picked another) wherever the live schema accepts it; never ask for a code or ID and add no other storefront field ([storefronts.md](../trendyol-seller-plugin/references/storefronts.md)).
 
@@ -13,7 +15,7 @@ Tool names in this skill are discovery hints, not a fixed inventory. Call a tool
 
 | Question | Tool hint |
 | --- | --- |
-| Commission tariff list | `getProductCommissionPlans` |
+| Commission plan report for a period or barcode | `getProductCommissionPlans` |
 | Commission summary | `getProductCommissionPlansSummary` |
 | Commission earnings summary | `getProductCommissionPlansSummaryEarning` |
 | Brand / category filter | `getProductCommissionPlansBrands`, `getProductCommissionPlansCategories` |
@@ -31,3 +33,5 @@ Tool names in this skill are discovery hints, not a fixed inventory. Call a tool
 
 - Table: category or brand, commission rate, validity and, if any, conditions.
 - End with: storefront, filters, completeness.
+
+For the commission on a specific campaign registration, use trendyol-seller-campaigns and its returned campaignCommission. A missing campaign rate must stay unknown.

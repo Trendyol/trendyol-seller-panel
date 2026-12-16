@@ -1,6 +1,6 @@
 ---
 name: trendyol-campaigns-promotions
-description: Reads Trendyol campaigns, deal products, flash sales and promotions and analyzes their performance with brand and category filters. Use for requests about active campaigns, a campaign summary, flash products, promotion performance or which campaign drove the most sales.
+description: Reports on Trendyol campaigns, deal products, flash sales and promotions and analyzes their performance with brand and category filters. Use for requests about active campaigns, a campaign summary, flash products, promotion performance or which campaign drove the most sales.
 ---
 
 # Campaigns and promotions
@@ -34,4 +34,4 @@ Tool names in this skill are discovery hints, not a fixed inventory. Call a tool
 - Main metrics: revenue, units sold, number of participating products and, if available, discount cost. Rely only on returned fields.
 - When comparing campaigns, use the same period and filters. If they differ, say so.
 - End with: date range, filters and report type (`reportFamily.uiLabel`).
-- If creating a campaign or changing participation does not exist as an action in the live catalog, state clearly that you cannot do it.
+- Use trendyol-seller-campaigns for participation and campaign product changes. A performance row alone cannot establish enrollment.

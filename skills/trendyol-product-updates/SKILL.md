@@ -1,11 +1,13 @@
 ---
 name: trendyol-product-updates
-description: Previews, executes, and tracks Trendyol price, stock and archive changes discovered on the live connection, with seller confirmation before execution. The flow reads the current value, invokes one public action, lets the gateway obtain confirmation according to the live policy, and tracks the operation. Content changes such as title or description are possible only if the live connection exposes such an action. Use for requests to set a price, change stock, archive products, update prices in bulk or check whether an update has completed.
+description: Previews, executes, and tracks regular Trendyol listing price, stock and archive changes discovered on the live connection, with seller confirmation before execution. The flow reads the current value, invokes one public action, lets the gateway obtain confirmation according to the live policy, and tracks the operation. Content changes such as title or description are possible only if the live connection exposes such an action. Use for requests to set a listing sale or list price, change stock, archive products, update prices in bulk or check whether an update has completed.
 ---
 
 # Price, stock and archive updates
 
 Every change follows **live descriptor → current-value read → one exact public action tool → gateway-selected elicitation or guarded chat continuation → status read**. The rules are in [mutation-guard.md](../trendyol-seller-plugin/references/mutation-guard.md) and take precedence over this skill.
+
+For a price request, first establish which price the seller wants to change. Use this workflow for the listing's own sale price or list price. A barcode and an amount such as 199 TL alone do not establish that target. If the target is unclear, default to the listing price only when it is the sole available price action. State that price type before the usual preview and confirmation. In all other ambiguous cases with a price action, ask which price the seller means before selecting an action, even if only Scout or Campaign is available. Use trendyol-seller-campaigns for a campaign product price or removal, trendyol-seller-rate-card-scheduled-price-create for a commission tariff schedule, and trendyol-seller-badge-scheduled-price-create for a badge schedule. Keep a missing price action pending in its own workflow.
 
 ## 0. Eligibility
 

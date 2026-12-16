@@ -33,10 +33,14 @@ description: Read the Trendyol product catalog, covering approved and pending pr
 
 ## Moving to updates
 
-If the seller wants a price, stock or archive change, switch to the **trendyol-product-updates** skill. Before the change, read and show the current value with the `inventoryAndPrice` view.
+If the seller wants a regular listing price, stock or archive change, switch to the **trendyol-product-updates** skill. Before the change, read and show the current value with the `inventoryAndPrice` view.
 
 ## Presentation
 
 - Table: barcode, product name, brand, category, price, stock, status. Choose the columns that fit the view.
 - For pending products, relay the rejection or pending reason exactly as the tool returns it.
 - End with: view, storefront, page or total information.
+
+For a price, approval or removal within a named campaign, use trendyol-seller-campaigns and resolve the campaign registration.
+
+For a product commission tariff group or an Advantageous Product Badge group, use trendyol-seller-rate-card-list or trendyol-seller-badge-list respectively. If the seller asks to schedule a price in that group, use the corresponding trendyol-seller-rate-card-scheduled-price-create or trendyol-seller-badge-scheduled-price-create skill, including when the conversation started in the catalog.

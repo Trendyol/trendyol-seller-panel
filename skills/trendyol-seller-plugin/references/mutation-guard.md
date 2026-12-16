@@ -4,6 +4,8 @@ This guard applies only to Seller account mutations. Developer MCP is informatio
 
 ## Admission
 
+For price changes, use the seller's explicit target first, then the established pricing context. A general price-update description, barcode and amount alone leave the target open. If the target is unclear, default to the listing price only when it is the sole available price action. State that price type before the usual preview and confirmation. In all other ambiguous cases with a price action, ask which price the seller means before any preview, even if only Scout or Campaign is available. If no price action is available or the requested action is missing, report the limitation and keep the request pending without substituting another price action.
+
 Read the live `getServerCapabilities` response and current MCP tool list. A mutation is available only when:
 
 - the single `mutation` capability has `protocol: seller.mutation`, `enabled: true`, and `executionReady: true`;

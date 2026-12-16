@@ -17,7 +17,7 @@ Give only the step for the surface the seller uses:
 
 - **Claude Desktop / claude.ai:** Settings → Plugins (Customize → Plugins) → Trendyol Seller Center (the plugin's display name) → **Connectors** tab → `trendyol-seller` → **Connect**. The seller signs in with their own account on the Trendyol sign-in page that opens in the browser, then starts a **new chat**. Connecting does not add tools to an open chat.
 - **Team/Enterprise:** an Owner must first add the connector to the organization. If it is not listed, the seller should contact their administrator.
-- **Claude Code:** `/mcp` → `trendyol-seller` → **Authenticate**.
+- **Claude Code:** MCP server list → `trendyol-seller` → **Authenticate**.
 
 Keep a short summary of the seller's original request and suggest repeating it in the new chat. Do not claim that the sign-in page opened or that the connection succeeded without evidence. If the connection attempt reports a registration, discovery or server error, relay that error. Do not ask the seller to sign in again and again.
 
