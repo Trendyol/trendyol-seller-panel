@@ -1,5 +1,5 @@
 ---
-name: trendyol-seller-rate-card-scheduled-price-create
+name: trendyol-seller-rate-card-scheduled-price
 description: Preview and create Trendyol Product Commission Tariff (Ürün Komisyon Tarifesi / rate card) scheduled prices with seller confirmation before execution. Use when the seller wants to set, schedule, or apply a tariff price for products in a rate card group (3-day, 4-day, or 7-day full duration) — not for regular catalog price/stock updates or badge scheduled prices.
 ---
 
@@ -7,7 +7,7 @@ description: Preview and create Trendyol Product Commission Tariff (Ürün Komis
 
 Apply the [core Seller skill](../trendyol-seller-plugin/SKILL.md) and [mutation guard](../trendyol-seller-plugin/references/mutation-guard.md). Every change follows **capability check → action discovery → current-value read → one exact public action tool → gateway-selected elicitation or guarded chat continuation → result reporting**.
 
-Use this skill only for **Ürün Komisyon Tarifesi (rate card)** scheduled price creation. For a registered campaign price use `trendyol-seller-campaigns`. For regular product price/stock updates use `trendyol-product-updates`; for Advantageous Product Badge scheduled prices use `trendyol-seller-badge-scheduled-price-create`.
+Use this skill only for **Ürün Komisyon Tarifesi (rate card)** scheduled price creation. For a registered campaign price use `trendyol-seller-campaigns`. For regular product price/stock updates use `trendyol-product-updates`; for Advantageous Product Badge scheduled prices use `trendyol-seller-badge-scheduled-price`.
 
 Require a scheduled tariff price request or established tariff pricing context. If this is the only available price action and the target is unclear, ask which price the seller means before any preview.
 

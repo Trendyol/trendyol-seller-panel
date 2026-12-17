@@ -43,4 +43,4 @@ If the seller wants a regular listing price, stock or archive change, switch to 
 
 For a price, approval or removal within a named campaign, use trendyol-seller-campaigns and resolve the campaign registration.
 
-For a product commission tariff group or an Advantageous Product Badge group, use trendyol-seller-rate-card-list or trendyol-seller-badge-list respectively. If the seller asks to schedule a price in that group, use the corresponding trendyol-seller-rate-card-scheduled-price-create or trendyol-seller-badge-scheduled-price-create skill, including when the conversation started in the catalog.
+For a product commission tariff group or an Advantageous Product Badge group, use trendyol-seller-rate-card-list or trendyol-seller-badge-list respectively. If the seller asks to schedule a price in that group, use the corresponding trendyol-seller-rate-card-scheduled-price or trendyol-seller-badge-scheduled-price skill, including when the conversation started in the catalog.
