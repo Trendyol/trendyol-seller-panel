@@ -21,7 +21,7 @@ description: Read the Trendyol product catalog, covering approved and pending pr
 | Single product details (by barcode) | `single` |
 | Current price and stock | `inventoryAndPrice` |
 
-- For browsing or continuing a product list, follow [product list pagination](../trendyol-seller-plugin/references/seller-read-workflow.md#browse-a-product-list).
+- For browsing or continuing a product list, follow [product list pagination](../trendyol-seller-plugin/references/product-list-browsing.md).
 - For a total count, use `fetchAll` and `pagination.total`. Do not estimate the total from a partial page.
 - If the schema has filters such as "out of stock" or "price below X", use them. Otherwise fetch all pages, filter them yourself and say so.
 
