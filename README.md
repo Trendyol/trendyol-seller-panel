@@ -1,3 +1,5 @@
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Trendyol/trendyol-seller-panel/badge)](https://scorecard.dev/viewer/?uri=github.com/Trendyol/trendyol-seller-panel)
 # Trendyol Seller Center for Claude
 
 Trendyol Seller Center connects your Trendyol marketplace seller account to Claude. Ask about your store in plain language: sales and revenue, orders and shipments, your product catalog, campaigns, coupons, reviews, customers, commissions, operations quality and live performance. Claude can also prepare price, stock and archive changes and, when your connection offers them, campaign participation and scheduled tariff or badge prices. Every change is shown as a preview first and is applied only after you confirm it.
